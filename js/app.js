@@ -595,6 +595,7 @@ function bindEvents() {
   $('#helpBtn').addEventListener('click', () => WM.open('help'));
   $('#brandBtn').addEventListener('click', () => { $$('.win').forEach(w => w.classList.add('min')); updateDock(); if (S.view === 'classic') setPref('view', 'desktop'); });
   $('#exploreBtn').addEventListener('click', () => WM.open('profile'));
+  tapSecret($('#brandBtn')); tapSecret($('.hud-core'));
   $('#quickProjects').addEventListener('click', () => WM.open('projects'));
   $('#quickNova').addEventListener('click', () => WM.open('assistant'));
 
@@ -602,7 +603,7 @@ function bindEvents() {
   let kpos = 0;
   document.addEventListener('keydown', e => {
     kpos = e.key === konami[kpos] ? kpos + 1 : (e.key === konami[0] ? 1 : 0);
-    if (kpos === konami.length) { kpos = 0; unlock('konami'); document.body.animate([{ filter: 'hue-rotate(0)' }, { filter: 'hue-rotate(360deg)' }], { duration: 1600 }); }
+    if (kpos === konami.length) { kpos = 0; secret(); }
     if (e.key === 'Escape') { WM.close(WM.top()); return; }
     if (e.target.matches('input, textarea, select') || e.metaKey || e.ctrlKey || e.altKey) return;
     const k = e.key;
@@ -612,6 +613,20 @@ function bindEvents() {
     else if (k === 'd' || k === 'D') setPref('theme', S.theme === 'dark' ? 'light' : 'dark');
     else if (k === 'l' || k === 'L') setPref('lang', cycle(LANGS.map(l => l.code), S.lang));
     else if (k === '?') WM.open('help');
+  });
+}
+
+/* Code secret : Konami au clavier, 7 taps sur le logo, ou « konami » dans le terminal */
+function secret() {
+  unlock('konami');
+  document.body.animate([{ filter: 'hue-rotate(0)' }, { filter: 'hue-rotate(360deg)' }], { duration: 1600 });
+}
+function tapSecret(el) {
+  let taps = 0, timer;
+  el.addEventListener('click', () => {
+    taps++; clearTimeout(timer);
+    timer = setTimeout(() => { taps = 0; }, 1500);
+    if (taps >= 7) { taps = 0; secret(); }
   });
 }
 

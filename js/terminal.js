@@ -49,6 +49,7 @@ window.Terminal = (() => {
     clear: { d: "effacer l'écran / clear", run: () => { out.length = 0; return null; } },
     exit: { d: 'fermer le terminal', run: () => { setTimeout(() => WM.close(WM.get('terminal')), 200); return ['logout']; } },
     sudo: { d: '', hidden: true, run: () => { unlock('sudo'); return [`<span class="e">[sudo] ${esc(L().sudo)}</span>`]; } },
+    konami: { d: '', hidden: true, run: () => { setTimeout(secret, 100); return ['<span class="p">↑ ↑ ↓ ↓ ← → ← → B A</span>', '<span class="m">Old school.</span>']; } },
     rm: { d: '', hidden: true, run: () => ['<span class="e">rm: permission denied — nice try 😉</span>'] }
   };
 

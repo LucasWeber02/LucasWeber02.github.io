@@ -103,9 +103,10 @@ a { color: var(--lav); }
 .a1 { animation: spin 14s linear infinite; } .a2 { animation: spin 22s linear infinite reverse; }
 .ticks line { stroke: var(--faint); stroke-width: 1; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.hud-core { position: absolute; inset: 34%; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--lav) 35%, transparent), transparent 70%), var(--surface); border: 1px solid var(--line); box-shadow: var(--glow); }
+.hud-core { cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none;
+   position: absolute; inset: 34%; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--lav) 35%, transparent), transparent 70%), var(--surface); border: 1px solid var(--line); box-shadow: var(--glow); }
 .hud-core span { font-size: clamp(26px, 4vw, 42px); font-weight: 700; letter-spacing: .06em; background: linear-gradient(135deg, var(--lav), var(--mint), var(--peach)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.scan { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 85%, color-mix(in srgb, var(--mint) 25%, transparent) 97%, transparent); animation: spin 6s linear infinite; mask: radial-gradient(circle, transparent 33%, #000 34%, #000 49%, transparent 50%); -webkit-mask: radial-gradient(circle, transparent 33%, #000 34%, #000 49%, transparent 50%); }
+.scan { position: absolute; inset: 0; pointer-events: none; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 85%, color-mix(in srgb, var(--mint) 25%, transparent) 97%, transparent); animation: spin 6s linear infinite; mask: radial-gradient(circle, transparent 33%, #000 34%, #000 49%, transparent 50%); -webkit-mask: radial-gradient(circle, transparent 33%, #000 34%, #000 49%, transparent 50%); }
 .hud-text { max-width: 540px; }
 .hud-hello { margin: 0; font-family: var(--mono); color: var(--mint); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
 .hud-name { margin: 4px 0 6px; font-size: clamp(40px, 6.5vw, 84px); line-height: 1; font-weight: 700; letter-spacing: -.02em; }
