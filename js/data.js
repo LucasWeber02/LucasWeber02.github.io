@@ -289,14 +289,26 @@ const PROJECTS = [
   }
 ];
 
-/* Parcours (career timeline) — TODO : compléter alternance et dates */
+/* Parcours (career timeline)
+   ⚠ Alternance en milieu militaire : ne rien publier sur les missions sans l'accord du maître d'alternance. */
 const TIMELINE = [
-  { when: '2025 → 2027', kind: 'edu',
+  { when: '09/2025 → 2027', kind: 'edu',
     title: L('BTS SIO option SISR — en alternance', 'BTS SIO (Networks & Systems) — work-study', 'BTS SIO (Redes y Sistemas) — alternancia', 'BTS SIO（ネットワーク・システム）— 企業研修', 'BTS SIO (сети и системы) — с практикой'),
-    where: 'TODO : établissement', text: L('Administration systèmes et réseaux, cybersécurité, support.', 'Systems and network administration, security, support.', 'Administración de sistemas y redes, seguridad, soporte.', 'システム・ネットワーク管理、セキュリティ、サポート。', 'Администрирование систем и сетей, безопасность, поддержка.') },
-  { when: 'TODO', kind: 'pro',
-    title: L('Alternance — TODO : poste', 'Work-study — TODO: role', 'Alternancia — TODO', '企業研修 — TODO', 'Практика — TODO'),
-    where: 'TODO : entreprise', text: L('TODO : missions principales.', 'TODO: main duties.', 'TODO: misiones.', 'TODO：主な業務。', 'TODO: основные задачи.') },
+    where: 'Lycée Bellepierre (Marguerite Jauzelon) — Saint-Denis, La Réunion',
+    text: L('Administration systèmes et réseaux, cybersécurité, support.', 'Systems and network administration, security, support.', 'Administración de sistemas y redes, seguridad, soporte.', 'システム・ネットワーク管理、セキュリティ、サポート。', 'Администрирование систем и сетей, безопасность, поддержка.') },
+  { when: '18/08/2026 →', kind: 'pro',
+    title: L('Alternance — ministère des Armées', 'Work-study — French Ministry of the Armed Forces', 'Alternancia — Ministerio de las Fuerzas Armadas', '企業研修 — フランス軍事省', 'Практика — Министерство вооружённых сил Франции'),
+    where: 'DANZ La Réunion – Mayotte (ex-DIRISI)',
+    text: L(
+      "Contrat depuis le 18/08/2026, en entreprise depuis le 05/10/2026. Missions dans le numérique de la défense, non détaillées ici pour des raisons de confidentialité.",
+      'Contract since 18/08/2026, on site since 05/10/2026. Defence IT duties, not detailed here for confidentiality reasons.',
+      'Contrato desde el 18/08/2026, en la entidad desde el 05/10/2026. Misiones en el ámbito digital de defensa, no detalladas por confidencialidad.',
+      '2026年8月18日契約、10月5日より配属。国防分野の IT 業務（機密保持のため詳細は非公開）。',
+      'Контракт с 18.08.2026, на месте с 05.10.2026. Задачи в оборонной ИТ-сфере, без подробностей по соображениям конфиденциальности.') },
+  { when: '25/05/2026 → 25/06/2026', kind: 'pro',
+    title: L('Stage de première année', 'First-year internship', 'Prácticas de primer año', '1年次インターンシップ', 'Стажировка первого курса'),
+    where: 'DSI Réunion',
+    text: L('TODO : missions du stage (doc à venir).', 'TODO: internship tasks.', 'TODO: tareas.', 'TODO：業務内容。', 'TODO: задачи.') },
   { when: '11 → 12/2026', kind: 'ap',
     title: L('AP 7 — GSB Frais & DMZ', 'AP 7 — GSB Expenses & DMZ', 'AP 7 — GSB Gastos y DMZ', 'AP 7 — GSB 経費と DMZ', 'AP 7 — GSB и DMZ'),
     where: L('Îlot 3', 'Team 3', 'Grupo 3', 'チーム3', 'Группа 3'), text: L('Oral le 10/12/2026.', 'Oral exam on 10/12/2026.', 'Oral el 10/12/2026.', '2026年12月10日に口頭発表。', 'Защита 10.12.2026.') }
