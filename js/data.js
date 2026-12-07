@@ -22,11 +22,11 @@ const PROFILE = {
     'Учёба с практикой — открыт для предложений в кибербезопасности'
   ),
   role: L(
-    'Étudiant BTS SIO option SISR · Futur ingénieur en hacking éthique & IA',
-    'BTS SIO student (Networks & Systems) · Future ethical hacking & AI engineer',
-    'Estudiante BTS SIO (Redes y Sistemas) · Futuro ingeniero en hacking ético e IA',
-    'BTS SIO 学生（ネットワーク・システム専攻）· エシカルハッキング＆AI エンジニア志望',
-    'Студент BTS SIO (сети и системы) · Будущий инженер по этичному хакингу и ИИ'
+    'Étudiant BTS SIO option SISR · Futur ingénieur en cybersécurité — hacking éthique & IA',
+    'BTS SIO student (Networks & Systems) · Future cybersecurity engineer — ethical hacking & AI',
+    'Estudiante BTS SIO (Redes y Sistemas) · Futuro ingeniero en ciberseguridad — hacking ético e IA',
+    'BTS SIO 学生（ネットワーク・システム専攻）· サイバーセキュリティエンジニア志望 — エシカルハッキング＆AI',
+    'Студент BTS SIO (сети и системы) · Будущий инженер по кибербезопасности — этичный хакинг и ИИ'
   ),
   bio: L(
     "Je suis en BTS Services Informatiques aux Organisations, option Solutions d'Infrastructure, Systèmes et Réseaux, en alternance. Je construis, je casse et je sécurise : pare-feux, supervision, inventaire de parc, laboratoire virtualisé. Mon objectif : devenir ingénieur en cybersécurité, spécialisé en hacking éthique et en intelligence artificielle, pour trouver les failles avant les vrais attaquants.",
@@ -65,7 +65,7 @@ const DRIVING = L('Permis B', 'Driving licence (B)', 'Carné de conducir B', '�
 const ROADMAP = [
   { when: '2025 → 2027', state: 'now', title: L('BTS SIO SISR en alternance', 'BTS SIO (Networks & Systems), work-study', 'BTS SIO (Redes y Sistemas), alternancia', 'BTS SIO（ネットワーク・システム）企業研修', 'BTS SIO (сети и системы), с практикой'), text: L('Bases solides en systèmes, réseaux et sécurité.', 'Solid foundations in systems, networks and security.', 'Bases sólidas en sistemas, redes y seguridad.', 'システム・ネットワーク・セキュリティの基礎。', 'Прочная база в системах, сетях и безопасности.') },
   { when: '2027 → 2028', state: 'next', title: L('Licence 3 en alternance — cybersécurité', 'Bachelor (L3), work-study — cybersecurity', 'Licenciatura (L3) en alternancia — ciberseguridad', '学士3年（L3）企業研修 — サイバーセキュリティ', 'Бакалавриат (L3) с практикой — кибербезопасность'), text: L("Je recherche une alternance en cybersécurité à La Réunion pour la rentrée 2027.", 'Looking for a cybersecurity work-study position on Réunion Island for autumn 2027.', 'Busco una alternancia en ciberseguridad en La Reunión para 2027.', '2027年度、レユニオンでのサイバーセキュリティ企業研修先を探しています。', 'Ищу практику в кибербезопасности на Реюньоне с осени 2027.') },
-  { when: '2028 → 2030', state: 'next', title: L('Master en cybersécurité', "Master's in cybersecurity", 'Máster en ciberseguridad', 'サイバーセキュリティ修士', 'Магистратура по кибербезопасности'), text: L('Double spécialisation : hacking éthique (pentest, red team) et IA appliquée à la cybersécurité.', 'Dual specialisation: ethical hacking (pentest, red team) and AI applied to cybersecurity.', 'Doble especialización: hacking ético (pentest, red team) e IA aplicada a la ciberseguridad.', '二つの専門：エシカルハッキング（ペンテスト・レッドチーム）とセキュリティへの AI 応用。', 'Две специализации: этичный хакинг (пентест, red team) и ИИ в кибербезопасности.') },
+  { when: '2028 → 2030', state: 'next', title: L('Master en cybersécurité', "Master's in cybersecurity", 'Máster en ciberseguridad', 'サイバーセキュリティ修士', 'Магистратура по кибербезопасности'), text: L('Cybersécurité au sens large (défense, réseaux, gouvernance), avec deux spécialités : hacking éthique (pentest, red team) et IA appliquée à la sécurité.', 'Cybersecurity as a whole (defence, networks, governance), with two specialities: ethical hacking (pentest, red team) and AI for security.', 'Ciberseguridad en general (defensa, redes, gobernanza), con dos especialidades: hacking ético e IA aplicada a la seguridad.', 'サイバーセキュリティ全般（防御・ネットワーク・ガバナンス）に加え、エシカルハッキングとセキュリティへの AI 応用を専門に。', 'Кибербезопасность в целом (защита, сети, управление) и две специализации: этичный хакинг и ИИ для безопасности.') },
   { when: L('Objectif long terme', 'Long-term goal', 'Objetivo a largo plazo', '長期目標', 'Долгосрочная цель'), state: 'goal', title: L('Doctorat en cybersécurité', 'PhD in cybersecurity', 'Doctorado en ciberseguridad', 'サイバーセキュリティ博士', 'Докторантура по кибербезопасности'), text: L("Une thèse à la croisée de l'IA et du hacking éthique (sécurité des modèles d'IA, attaques et défenses assistées par IA), par exemple en partenariat avec une entreprise (CIFRE).", 'A thesis where AI meets ethical hacking (AI model security, AI-assisted attack and defence), for instance industry-partnered (CIFRE).', 'Una tesis entre IA y hacking ético (seguridad de modelos de IA, ataques y defensas con IA), por ejemplo en empresa (CIFRE).', 'AI とエシカルハッキングの交差点で研究（AI モデルの安全性、AI を使った攻撃と防御）。例えば企業連携型（CIFRE）。', 'Диссертация на стыке ИИ и этичного хакинга (безопасность моделей ИИ, атаки и защита с ИИ), например с компанией (CIFRE).') }
 ];
 
