@@ -212,7 +212,7 @@ a { color: var(--lav); }
 .todo { color: var(--peach); font-style: italic; }
 .c-lav { --c: var(--lav); } .c-mint { --c: var(--mint); } .c-peach { --c: var(--peach); } .c-pink { --c: var(--pink); } .c-sky { --c: var(--sky); } .c-lemon { --c: var(--lemon); }
 
-.facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 10px; }
 .fact { padding: 12px 14px; border-radius: var(--r-s); background: var(--surface-2); border: 1px solid var(--line); }
 .fact b { display: block; font-size: 11px; color: var(--faint); text-transform: uppercase; letter-spacing: .08em; font-weight: 500; }
 .profile-top { display: flex; gap: 20px; align-items: center; margin-bottom: 18px; }
