@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark" data-chrome="mac">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Lucas Weber — Portfolio BTS SIO SISR</title>
+  <meta name="claude:search" content="Portfolio personnel d un étudiant en BTS SIO option SISR, présenté comme un bureau d ordinateur avec fenêtres déplaçables façon macOS, Windows ou Linux. On y ouvre ses réalisations, compétences, veille, tableau de synthèse E5, un terminal et une assistante. Fond spatial sombre aux couleurs pastel avec un HUD circulaire animé.">
+  <meta name="description" content="Portfolio de Lucas Weber, étudiant en BTS SIO option SISR en alternance : cybersécurité, réseaux, développement.">
+  <meta name="theme-color" content="#0b0d17">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#classic" id="skipLink">Aller au contenu</a>
+
+  <!-- Séquence d'introduction -->
+  <div id="boot" aria-hidden="true">
+    <div class="boot-inner">
+      <div class="boot-id">LucasWeber02<span class="caret"></span></div>
+      <ol class="boot-lines" id="bootLines"></ol>
+      <div class="boot-bar"><span id="bootBar"></span></div>
+      <button class="boot-skip" id="bootSkip" type="button"></button>
+    </div>
+  </div>
+
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <!-- Barre supérieure -->
+  <header class="topbar">
+    <button class="brand" id="brandBtn" type="button" aria-label="Accueil">
+      <span class="brand-logo">LW</span><span class="brand-name">Lucas Weber</span>
+    </button>
+    <div class="status" id="statusPill"><span class="dot"></span><span class="status-text"></span></div>
+    <div class="top-actions">
+      <span class="clock" id="topClock" title=""></span>
+      <label class="sr" for="langSelect">Langue</label>
+      <select id="langSelect" class="pill-select"></select>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Thème"></button>
+      <button class="icon-btn" id="chromeBtn" type="button" aria-label="Style des fenêtres"></button>
+      <button class="icon-btn" id="viewBtn" type="button" aria-label="Vue"></button>
+      <button class="icon-btn" id="helpBtn" type="button" aria-label="Raccourcis">?</button>
+    </div>
+  </header>
+
+  <!-- Bureau -->
+  <main id="desktop">
+    <section class="hud" id="hud">
+      <div class="hud-rings" aria-hidden="true">
+        <svg viewBox="0 0 400 400">
+          <defs>
+            <linearGradient id="gr1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="var(--lav)"/><stop offset=".5" stop-color="var(--mint)"/><stop offset="1" stop-color="var(--peach)"/>
+            </linearGradient>
+          </defs>
+          <circle class="ring r1" cx="200" cy="200" r="190"/>
+          <circle class="ring r2" cx="200" cy="200" r="160"/>
+          <circle class="ring r3" cx="200" cy="200" r="128"/>
+          <circle class="ring r4" cx="200" cy="200" r="100"/>
+          <g class="ticks"></g>
+          <path class="arc a1" d="M200 10 A190 190 0 0 1 390 200"/>
+          <path class="arc a2" d="M200 360 A160 160 0 0 1 40 200"/>
+        </svg>
+        <div class="hud-core"><span>LW</span></div>
+        <div class="scan"></div>
+      </div>
+      <div class="hud-text">
+        <p class="hud-hello" data-i18n="hud.hello"></p>
+        <h1 class="hud-name glitch" data-text="Lucas Weber">Lucas Weber</h1>
+        <p class="hud-role" id="hudRole"></p>
+        <div class="hud-clocks">
+          <div><span class="lbl" data-i18n="hud.local"></span><span class="val mono" id="clockRun"></span><span class="date" id="dateRun"></span></div>
+          <div><span class="lbl" data-i18n="hud.yours"></span><span class="val mono" id="clockYou"></span><span class="date" id="dateYou"></span></div>
+        </div>
+        <div class="hud-cta">
+          <button class="btn primary" id="exploreBtn" type="button" data-i18n="hud.explore"></button>
+          <button class="btn ghost" id="quickProjects" type="button" data-i18n="nav.projects"></button>
+          <button class="btn ghost" id="quickNova" type="button" data-i18n="nav.assistant"></button>
+        </div>
+        <p class="hud-hint" data-i18n="hud.hint"></p>
+      </div>
+    </section>
+    <div id="windows"></div>
+    <nav class="legal-links" aria-label="Informations légales">
+      <button type="button" data-open="legal" data-i18n="nav.legal"></button>
+      <button type="button" data-open="privacy" data-i18n="nav.privacy"></button>
+      <button type="button" data-open="security" data-i18n="nav.security"></button>
+    </nav>
+  </main>
+
+  <!-- Vue classique (accessible, imprimable) -->
+  <main id="classic" hidden></main>
+
+  <!-- Dock -->
+  <nav class="dock" id="dock" aria-label="Navigation"></nav>
+
+  <div id="toasts" aria-live="polite"></div>
+
+  <noscript><p class="noscript">Ce portfolio nécessite JavaScript. Lucas Weber — BTS SIO SISR — github.com/LucasWeber02</p></noscript>
+
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/assistant.js"></script>
+</body>
+</html>
