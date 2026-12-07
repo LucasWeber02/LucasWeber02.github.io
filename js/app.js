@@ -65,6 +65,7 @@ const ICONS = {
   ext: P('<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>')
 };
 const TYPE_COLOR = { cours: 'c-lav', pro: 'c-mint', perso: 'c-peach' };
+const KIND = { edu: ['c-lav', 'tl.edu'], pro: ['c-mint', 'tl.pro'], ap: ['c-peach', 'tl.ap'], job: ['c-sky', 'tl.job'] };
 const TYPE_LABEL = { cours: 'f.cours', pro: 'f.pro', perso: 'f.perso' };
 
 /* ==========================================================================
@@ -135,8 +136,8 @@ R.project = id => {
 R.timeline = () => `
   <h2 class="w-h">${t('nav.timeline')}</h2><p class="w-sub">${t('tl.edu')} · ${t('tl.pro')} · ${t('tl.ap')}</p>
   <div class="timeline">${TIMELINE.map(e => `
-    <div class="tl-item card ${e.kind === 'edu' ? 'c-lav' : e.kind === 'pro' ? 'c-mint' : 'c-peach'}">
-      <span class="tl-when">${txt(e.when)} · ${t(e.kind === 'edu' ? 'tl.edu' : e.kind === 'pro' ? 'tl.pro' : 'tl.ap')}</span>
+    <div class="tl-item card ${KIND[e.kind][0]}">
+      <span class="tl-when">${txt(e.when)} · ${t(KIND[e.kind][1])}</span>
       <h3>${txt(e.title)}</h3><p><b>${txt(e.where)}</b> — ${txt(e.text)}</p>
     </div>`).join('')}
   </div>`;
@@ -190,7 +191,7 @@ R.cv = () => `
   <div class="cv-cols">
     <div>
       <h3 class="w-h2">${t('cv.exp')}</h3>
-      <div class="timeline">${TIMELINE.map(e => `<div class="tl-item ${e.kind === 'edu' ? 'c-lav' : e.kind === 'pro' ? 'c-mint' : 'c-peach'}"><span class="tl-when">${txt(e.when)}</span><div><b>${txt(e.title)}</b></div><div class="w-sub" style="margin:0">${txt(e.where)}</div></div>`).join('')}</div>
+      <div class="timeline">${TIMELINE.map(e => `<div class="tl-item ${KIND[e.kind][0]}"><span class="tl-when">${txt(e.when)}</span><div><b>${txt(e.title)}</b></div><div class="w-sub" style="margin:0">${txt(e.where)}</div></div>`).join('')}</div>
       <h3 class="w-h2">${t('nav.projects')}</h3>
       <ul class="list">${PROJECTS.filter(p => p.featured || p.type === 'pro').map(p => `<li><a href="#" data-project="${esc(p.id)}">${txt(p.title)}</a></li>`).join('')}</ul>
     </div>
@@ -200,13 +201,16 @@ R.cv = () => `
       <h3 class="w-h2">${t('nav.certifs')}</h3>
       <ul class="list">${CERTIFS.map(c => `<li>${txt(c.name)}</li>`).join('')}</ul>
       <h3 class="w-h2">${t('cv.langs')}</h3>
-      <p class="todo">${t('g.todo')}</p>
+      ${SPOKEN.map(l => `<p style="margin:0 0 6px"><b>${txt(l.name)}</b> — <span class="w-sub">${txt(l.level)}</span></p>`).join('')}
+      <p style="margin:10px 0 0"><span class="chip">${txt(DRIVING)}</span></p>
+      <h3 class="w-h2">${t('cv.interests')}</h3>
+      <ul class="list">${INTERESTS.map(i => `<li>${txt(i)}</li>`).join('')}</ul>
     </div>
   </div>`;
 
 R.contact = () => {
   const items = [];
-  if (PROFILE.email) items.push(`<div class="card hover c-mint"><h3>${t('contact.email')}</h3><p><a href="mailto:${esc(PROFILE.email)}">${esc(PROFILE.email)}</a></p><button class="btn small" style="margin-top:10px" data-copy="${esc(PROFILE.email)}">${t('g.copy')}</button></div>`);
+  [PROFILE.email, PROFILE.email2].filter(Boolean).forEach((m, i) => items.push(`<div class="card hover ${i ? 'c-pink' : 'c-mint'}"><h3>${t('contact.email')}</h3><p><a href="mailto:${esc(m)}">${esc(m)}</a></p><button class="btn small" style="margin-top:10px" data-copy="${esc(m)}">${t('g.copy')}</button></div>`));
   if (PROFILE.linkedin) items.push(`<div class="card hover c-sky"><h3>LinkedIn</h3><p>${ext(PROFILE.linkedin, PROFILE.linkedin.replace(/^https?:\/\/(www\.)?/, ''))}</p></div>`);
   if (PROFILE.github) items.push(`<div class="card hover c-lav"><h3>GitHub</h3><p>${ext(PROFILE.github, '@' + PROFILE.handle)}</p></div>`);
   return `<h2 class="w-h">${t('nav.contact')}</h2><p class="w-sub">${t('contact.intro')}</p>

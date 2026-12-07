@@ -31,7 +31,7 @@ window.Terminal = (() => {
       return [`<span class="m">${L().opened} ${id}…</span>`];
     } },
     skills: { d: 'compétences / skills', run: () => SKILL_SPACES.flatMap(sp => [`<span class="h">${esc(tx(sp.title))}</span>`, ...sp.skills.map(([n, v]) => `  ${n.padEnd(18)} ${'█'.repeat(Math.round(v / 10))}${'░'.repeat(10 - Math.round(v / 10))} ${v}%`)]) },
-    contact: { d: 'me contacter / contact', run: () => [PROFILE.email ? `mail   ${esc(PROFILE.email)}` : `<span class="w">mail   ${esc(t('g.todo'))}</span>`, `github ${esc(PROFILE.github)}`, PROFILE.linkedin ? `linkedin ${esc(PROFILE.linkedin)}` : ''].filter(Boolean) },
+    contact: { d: 'me contacter / contact', run: () => [...[PROFILE.email, PROFILE.email2].filter(Boolean).map(m => `mail   ${esc(m)}`), `github ${esc(PROFILE.github)}`, PROFILE.linkedin ? `linkedin ${esc(PROFILE.linkedin)}` : ''].filter(Boolean) },
     neofetch: { d: 'infos système', run: () => {
       const art = ['██╗     ██╗    ██╗', '██║     ██║    ██║', '██║     ██║ █╗ ██║', '██║     ██║███╗██║', '███████╗╚███╔███╔╝', '╚══════╝ ╚══╝╚══╝ '];
       const info = [`<span class="h">${PROFILE.handle}</span>@portfolio`, '-----------------', `<span class="p">OS</span>      NOVARIS Portfolio 1.0`, `<span class="p">Shell</span>   lw-sh 0.9`, `<span class="p">Option</span>  BTS SIO SISR`, `<span class="p">Focus</span>   Cyber · Réseau · Dev`, `<span class="p">Lang</span>    ${S.lang.toUpperCase()} (fr/en/es/ja/ru)`, `<span class="p">Theme</span>   ${S.theme} · ${S.chrome}`];

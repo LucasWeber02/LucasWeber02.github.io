@@ -3,11 +3,11 @@
 window.Nova = (() => {
   const log = []; // { who: 'me'|'bot', html }
   const NT = {
-    fr: { projects: 'Voici les réalisations de Lucas :', skills: 'Lucas travaille sur trois espaces :', veille: 'Sa veille suit trois axes :', contact: 'Pour joindre Lucas :', cv: 'Son CV est disponible en version interactive et PDF.', exp: 'Son parcours :', certs: 'Ses certifications :', syn: 'Le tableau de synthèse E5 croise ses réalisations avec les 6 compétences du bloc 1.', who: 'Lucas Weber est étudiant en BTS SIO option SISR, en alternance à La Réunion, et vise la cybersécurité défensive.', hello: 'Bonjour ! Que voulez-vous savoir sur Lucas ?', open: 'Ouvrir', found: 'Projet trouvé :', thanks: 'Avec plaisir !' },
-    en: { projects: "Here are Lucas's projects:", skills: 'Lucas works across three spaces:', veille: 'His tech watch follows three axes:', contact: 'To reach Lucas:', cv: 'His resume is available as an interactive page and a PDF.', exp: 'His path:', certs: 'His certifications:', syn: 'The E5 summary table maps his projects to the 6 block-1 skills.', who: 'Lucas Weber is a BTS SIO (networks & systems) work-study student on Réunion Island, aiming for defensive cybersecurity.', hello: 'Hi! What would you like to know about Lucas?', open: 'Open', found: 'Project found:', thanks: 'My pleasure!' },
-    es: { projects: 'Estos son los proyectos de Lucas:', skills: 'Lucas trabaja en tres espacios:', veille: 'Su vigilancia sigue tres ejes:', contact: 'Para contactar con Lucas:', cv: 'Su CV está disponible en versión interactiva y PDF.', exp: 'Su trayectoria:', certs: 'Sus certificaciones:', syn: 'El cuadro E5 relaciona sus proyectos con las 6 competencias del bloque 1.', who: 'Lucas Weber estudia el BTS SIO (redes y sistemas) en alternancia en La Reunión y apunta a la ciberseguridad defensiva.', hello: '¡Hola! ¿Qué quieres saber sobre Lucas?', open: 'Abrir', found: 'Proyecto encontrado:', thanks: '¡Con gusto!' },
-    ja: { projects: 'Lucas のプロジェクト：', skills: 'Lucas の3つの領域：', veille: '技術ウォッチの3つの軸：', contact: 'Lucas への連絡方法：', cv: '履歴書はインタラクティブ版と PDF があります。', exp: '経歴：', certs: '資格：', syn: 'E5 一覧表は実績とブロック1の6能力を対応付けています。', who: 'Lucas Weber はレユニオン島で企業研修をしながら BTS SIO（ネットワーク・システム）を学ぶ学生で、防御側セキュリティを目指しています。', hello: 'こんにちは！Lucas について何を知りたいですか？', open: '開く', found: '見つかったプロジェクト：', thanks: 'どういたしまして！' },
-    ru: { projects: 'Проекты Лукаса:', skills: 'Лукас работает в трёх направлениях:', veille: 'Его мониторинг охватывает три направления:', contact: 'Как связаться с Лукасом:', cv: 'Резюме доступно в интерактивном виде и в PDF.', exp: 'Его путь:', certs: 'Его сертификаты:', syn: 'Таблица E5 связывает проекты с 6 компетенциями блока 1.', who: 'Лукас Вебер — студент BTS SIO (сети и системы) с практикой на Реюньоне, цель — защитная кибербезопасность.', hello: 'Привет! Что вы хотите узнать о Лукасе?', open: 'Открыть', found: 'Найден проект:', thanks: 'Пожалуйста!' }
+    fr: { projects: 'Voici les réalisations de Lucas :', skills: 'Lucas travaille sur trois espaces :', veille: 'Sa veille suit trois axes :', contact: 'Pour joindre Lucas :', cv: 'Son CV est disponible en version interactive et PDF.', exp: 'Son parcours :', certs: 'Ses certifications :', syn: 'Le tableau de synthèse E5 croise ses réalisations avec les 6 compétences du bloc 1.', who: 'Lucas Weber est étudiant en BTS SIO option SISR, en alternance à La Réunion, et vise la cybersécurité offensive.', hello: 'Bonjour ! Que voulez-vous savoir sur Lucas ?', open: 'Ouvrir', found: 'Projet trouvé :', thanks: 'Avec plaisir !' },
+    en: { projects: "Here are Lucas's projects:", skills: 'Lucas works across three spaces:', veille: 'His tech watch follows three axes:', contact: 'To reach Lucas:', cv: 'His resume is available as an interactive page and a PDF.', exp: 'His path:', certs: 'His certifications:', syn: 'The E5 summary table maps his projects to the 6 block-1 skills.', who: 'Lucas Weber is a BTS SIO (networks & systems) work-study student on Réunion Island, aiming for offensive security.', hello: 'Hi! What would you like to know about Lucas?', open: 'Open', found: 'Project found:', thanks: 'My pleasure!' },
+    es: { projects: 'Estos son los proyectos de Lucas:', skills: 'Lucas trabaja en tres espacios:', veille: 'Su vigilancia sigue tres ejes:', contact: 'Para contactar con Lucas:', cv: 'Su CV está disponible en versión interactiva y PDF.', exp: 'Su trayectoria:', certs: 'Sus certificaciones:', syn: 'El cuadro E5 relaciona sus proyectos con las 6 competencias del bloque 1.', who: 'Lucas Weber estudia el BTS SIO (redes y sistemas) en alternancia en La Reunión y apunta a la ciberseguridad ofensiva.', hello: '¡Hola! ¿Qué quieres saber sobre Lucas?', open: 'Abrir', found: 'Proyecto encontrado:', thanks: '¡Con gusto!' },
+    ja: { projects: 'Lucas のプロジェクト：', skills: 'Lucas の3つの領域：', veille: '技術ウォッチの3つの軸：', contact: 'Lucas への連絡方法：', cv: '履歴書はインタラクティブ版と PDF があります。', exp: '経歴：', certs: '資格：', syn: 'E5 一覧表は実績とブロック1の6能力を対応付けています。', who: 'Lucas Weber はレユニオン島で企業研修をしながら BTS SIO（ネットワーク・システム）を学ぶ学生で、攻撃系セキュリティを目指しています。', hello: 'こんにちは！Lucas について何を知りたいですか？', open: '開く', found: '見つかったプロジェクト：', thanks: 'どういたしまして！' },
+    ru: { projects: 'Проекты Лукаса:', skills: 'Лукас работает в трёх направлениях:', veille: 'Его мониторинг охватывает три направления:', contact: 'Как связаться с Лукасом:', cv: 'Резюме доступно в интерактивном виде и в PDF.', exp: 'Его путь:', certs: 'Его сертификаты:', syn: 'Таблица E5 связывает проекты с 6 компетенциями блока 1.', who: 'Лукас Вебер — студент BTS SIO (сети и системы) с практикой на Реюньоне, цель — наступательная кибербезопасность.', hello: 'Привет! Что вы хотите узнать о Лукасе?', open: 'Открыть', found: 'Найден проект:', thanks: 'Пожалуйста!' }
   };
   const N = () => NT[S.lang] || NT.en;
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -19,8 +19,10 @@ window.Nova = (() => {
     'cub-stormshield': ['stormshield', 'utm', 'cub', 'edimbourg', 'edinburgh'],
     'glpi-ocs': ['glpi', 'ocs', 'inventaire', 'inventory', 'helpdesk', 'ticket', 'parc'],
     'zabbix-dslam': ['zabbix', 'dslam', 'snmp', 'supervision', 'monitoring'],
-    'labo-cyber': ['labo', 'lab', 'vmware', 'vlan', 'pfsense'],
-    'nova': ['nova', 'jarvis', 'assistant', 'ia local'],
+    'labo-cyber': ['labo', 'lab ', 'vmware', 'vlan', 'pfsense'],
+    'nova-lingua': ['lingua', 'japonais', 'japanese', 'langue', 'language'],
+    'darknet-atlas': ['darknet', 'dark web', 'tor ', 'osint', 'threat'],
+    'nova': ['nova ', 'jarvis', 'ia local'],
     'novaris-cad': ['rust', 'cad', 'cao', 'novaris'],
     'portfolio': ['portfolio', 'site', 'github pages']
   };
@@ -42,6 +44,7 @@ window.Nova = (() => {
     const n = ' ' + norm(q) + ' ';
     // 1) projet précis
     const hits = Object.entries(PROJECT_KEYS).filter(([, ks]) => ks.some(k => n.includes(k))).map(([id]) => PROJECTS.find(p => p.id === id)).filter(Boolean);
+    if (hits.some(p => p.id === 'nova-lingua')) hits.splice(0, hits.length, ...hits.filter(p => p.id !== 'nova'));
     if (hits.length === 1) { const p = hits[0]; return `<b>${N().found}</b> ${esc(tx(p.title))}<br>${esc(tx(p.summary))}<br><span class="tl-when">${p.tech.map(esc).join(' · ')}</span><div class="acts">${pbtn(p)}</div>`; }
     if (hits.length > 1) return `${N().projects}<div class="acts">${hits.map(pbtn).join('')}</div>`;
     // 2) intention générale
@@ -52,7 +55,7 @@ window.Nova = (() => {
       case 'projects': return `${N().projects}<div class="acts">${PROJECTS.map(pbtn).join('')}</div>`;
       case 'skills': return `${N().skills}<br>${SKILL_SPACES.map(s => `• <b>${esc(tx(s.title))}</b> — ${s.skills.slice(0, 3).map(x => esc(x[0])).join(', ')}`).join('<br>')}<div class="acts">${btn('skills')}</div>`;
       case 'veille': return `${N().veille}<br>${VEILLE.axes.map(a => `• ${esc(tx(a.title))}`).join('<br>')}<div class="acts">${btn('veille')}</div>`;
-      case 'contact': return `${N().contact}<br>${PROFILE.email ? esc(PROFILE.email) + '<br>' : ''}GitHub : @${esc(PROFILE.handle)}<div class="acts">${btn('contact')}</div>`;
+      case 'contact': return `${N().contact}<br>${[PROFILE.email, PROFILE.email2].filter(Boolean).map(esc).join('<br>')}<br>GitHub : @${esc(PROFILE.handle)}<div class="acts">${btn('contact')}</div>`;
       case 'cv': return `${N().cv}<div class="acts">${btn('cv')}</div>`;
       case 'exp': return `${N().exp}<br>${TIMELINE.map(e => `• ${esc(tx(e.title).replace(/TODO\s*:?/g, '…'))}`).join('<br>')}<div class="acts">${btn('timeline')}</div>`;
       case 'certs': return `${N().certs}<div class="acts">${btn('certifs')}</div>`;

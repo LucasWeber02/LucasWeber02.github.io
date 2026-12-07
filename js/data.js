@@ -22,26 +22,44 @@ const PROFILE = {
     'Учёба с практикой — открыт для предложений в кибербезопасности'
   ),
   role: L(
-    'Étudiant BTS SIO option SISR · Futur analyste cybersécurité',
-    'BTS SIO student (Networks & Systems) · Future cybersecurity analyst',
-    'Estudiante BTS SIO (Redes y Sistemas) · Futuro analista de ciberseguridad',
-    'BTS SIO 学生（ネットワーク・システム専攻）· 未来のセキュリティアナリスト',
-    'Студент BTS SIO (сети и системы) · Будущий аналитик по кибербезопасности'
+    'Étudiant BTS SIO option SISR · Futur ingénieur cybersécurité offensive',
+    'BTS SIO student (Networks & Systems) · Future offensive security engineer',
+    'Estudiante BTS SIO (Redes y Sistemas) · Futuro ingeniero en ciberseguridad ofensiva',
+    'BTS SIO 学生（ネットワーク・システム専攻）· 攻撃系セキュリティエンジニア志望',
+    'Студент BTS SIO (сети и системы) · Будущий инженер по наступательной кибербезопасности'
   ),
   bio: L(
-    "Je suis en BTS Services Informatiques aux Organisations, option Solutions d'Infrastructure, Systèmes et Réseaux, en alternance. Je construis, je casse et je sécurise : pare-feux, supervision, inventaire de parc, laboratoire virtualisé. Mon objectif : la cybersécurité défensive.",
-    "I'm a work-study student in the French BTS SIO, specialising in infrastructure, systems and networks. I build, break and secure: firewalls, monitoring, asset management, a virtual lab. My goal: defensive cybersecurity.",
-    'Estudio el BTS SIO en alternancia, especialidad infraestructura, sistemas y redes. Construyo, rompo y aseguro: cortafuegos, supervisión, inventario, laboratorio virtual. Mi objetivo: la ciberseguridad defensiva.',
-    'フランスの BTS SIO（インフラ・システム・ネットワーク専攻）を企業研修と並行して学んでいます。ファイアウォール、監視、資産管理、仮想ラボを構築し、壊し、守ります。目標は防御側のサイバーセキュリティです。',
-    'Учусь на BTS SIO по специальности «инфраструктура, системы и сети», совмещая учёбу с работой. Строю, ломаю и защищаю: межсетевые экраны, мониторинг, учёт оборудования, виртуальная лаборатория. Моя цель — защитная кибербезопасность.'
+    "Je suis en BTS Services Informatiques aux Organisations, option Solutions d'Infrastructure, Systèmes et Réseaux, en alternance. Je construis, je casse et je sécurise : pare-feux, supervision, inventaire de parc, laboratoire virtualisé. Mon objectif : devenir ingénieur en cybersécurité offensive, pour attaquer les systèmes avant les vrais attaquants.",
+    "I'm a work-study student in the French BTS SIO, specialising in infrastructure, systems and networks. I build, break and secure: firewalls, monitoring, asset management, a virtual lab. My goal: become an offensive security engineer, attacking systems before real attackers do.",
+    'Estudio el BTS SIO en alternancia, especialidad infraestructura, sistemas y redes. Construyo, rompo y aseguro: cortafuegos, supervisión, inventario, laboratorio virtual. Mi objetivo: ser ingeniero en ciberseguridad ofensiva.',
+    'フランスの BTS SIO（インフラ・システム・ネットワーク専攻）を企業研修と並行して学んでいます。ファイアウォール、監視、資産管理、仮想ラボを構築し、壊し、守ります。目標は攻撃系セキュリティエンジニアになることです。',
+    'Учусь на BTS SIO по специальности «инфраструктура, системы и сети», совмещая учёбу с работой. Строю, ломаю и защищаю: межсетевые экраны, мониторинг, учёт оборудования, виртуальная лаборатория. Моя цель — стать инженером по наступательной кибербезопасности.'
   ),
   // TODO : à compléter (laisser '' pour masquer)
-  email: '',
+  email: 'lucas.weber974@yahoo.com',
+  email2: 'weberlucas2@icloud.com',
   linkedin: '',
   github: 'https://github.com/LucasWeber02',
   cvPdf: 'assets/docs/CV-Lucas-Weber.pdf',          // TODO : déposer le PDF
   synthesePdf: 'assets/docs/Tableau-de-synthese-E5.pdf' // TODO : déposer le PDF
 };
+
+/* Langues parlées (CV) */
+const SPOKEN = [
+  { name: L('Français', 'French', 'Francés', 'フランス語', 'Французский'), level: L('Courant', 'Fluent', 'Fluido', '流暢', 'Свободно') },
+  { name: L('Anglais', 'English', 'Inglés', '英語', 'Английский'), level: L('B2', 'B2', 'B2', 'B2', 'B2') },
+  { name: L('Japonais', 'Japanese', 'Japonés', '日本語', 'Японский'), level: L('Débutant (en apprentissage)', 'Beginner (learning)', 'Principiante (aprendiendo)', '初級（学習中）', 'Начальный (изучаю)') },
+  { name: L('Russe', 'Russian', 'Ruso', 'ロシア語', 'Русский'), level: L('Débutant (en apprentissage)', 'Beginner (learning)', 'Principiante (aprendiendo)', '初級（学習中）', 'Начальный (изучаю)') }
+];
+
+/* Centres d'intérêt (CV) */
+const INTERESTS = [
+  L('Jeux vidéo : stratégie, concentration, persévérance', 'Video games: strategy, focus, perseverance', 'Videojuegos: estrategia, concentración', 'ゲーム：戦略・集中・粘り強さ', 'Видеоигры: стратегия, концентрация'),
+  L('Football : esprit d\'équipe', 'Football: team spirit', 'Fútbol: espíritu de equipo', 'サッカー：チームワーク', 'Футбол: командный дух'),
+  L('Culture japonaise : mangas, animes, traditions', 'Japanese culture: manga, anime, traditions', 'Cultura japonesa: manga, anime', '日本文化：漫画・アニメ・伝統', 'Японская культура: манга, аниме'),
+  L('Cinéma : horreur, Marvel, Disney', 'Cinema: horror, Marvel, Disney', 'Cine: terror, Marvel, Disney', '映画：ホラー、マーベル、ディズニー', 'Кино: ужасы, Marvel, Disney')
+];
+const DRIVING = L('Permis B', 'Driving licence (B)', 'Carné de conducir B', '普通自動車免許', 'Водительские права (B)');
 
 /* Compétences du bloc 1 évaluées à l'épreuve E5 */
 const BTS_SKILLS = [
@@ -262,6 +280,58 @@ const PROJECTS = [
     docs: []
   },
   {
+    id: 'nova-lingua', type: 'perso', period: '11/2026 →',
+    title: L('NOVA LINGUA', 'NOVA LINGUA', 'NOVA LINGUA', 'NOVA LINGUA', 'NOVA LINGUA'),
+    summary: L(
+      "Plateforme d'apprentissage du japonais et de l'anglais (Web, iOS, Android), gamifiée façon RPG japonais.",
+      'Japanese and English learning platform (Web, iOS, Android), gamified like a Japanese RPG.',
+      'Plataforma para aprender japonés e inglés (Web, iOS, Android), gamificada al estilo RPG japonés.',
+      '日本語と英語の学習プラットフォーム（Web・iOS・Android）。和風RPGのようなゲーミフィケーション。',
+      'Платформа для изучения японского и английского (Web, iOS, Android) с геймификацией в стиле японских RPG.'
+    ),
+    context: L(
+      "« Learn the world. Master the language. » Projet full-stack mené en 10 étapes, de l'audit au déploiement, pour apprendre les langues que j'étudie moi-même.",
+      '"Learn the world. Master the language." A full-stack project run in 10 stages, from audit to deployment, to learn the languages I study myself.',
+      '«Learn the world. Master the language.» Proyecto full-stack en 10 etapas, de la auditoría al despliegue.',
+      '「Learn the world. Master the language.」監査からデプロイまで10段階で進めるフルスタック開発。',
+      '«Learn the world. Master the language.» Full-stack проект из 10 этапов — от аудита до развёртывания.'
+    ),
+    tasks: [
+      L('Architecture monorepo Web + mobile', 'Web + mobile monorepo architecture', 'Arquitectura monorepo web + móvil', 'Web + モバイルのモノレポ構成', 'Монорепозиторий Web + мобильные'),
+      L('API Python FastAPI et base PostgreSQL', 'Python FastAPI API and PostgreSQL database', 'API FastAPI y base PostgreSQL', 'FastAPI と PostgreSQL', 'API на FastAPI и PostgreSQL'),
+      L('Conteneurs Docker et intégration continue', 'Docker containers and CI', 'Contenedores Docker e integración continua', 'Docker と CI', 'Docker и CI')
+    ],
+    tech: ['Next.js', 'React Native', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Docker', 'GitHub Actions'],
+    skills: ['C4', 'C6'],
+    docs: []
+  },
+  {
+    id: 'darknet-atlas', type: 'perso', period: '11/2026 →',
+    title: L('DARKNET ATLAS', 'DARKNET ATLAS', 'DARKNET ATLAS', 'DARKNET ATLAS', 'DARKNET ATLAS'),
+    summary: L(
+      'Plateforme de cyber-intelligence légale, éducative et défensive : comprendre le Dark Web, Tor, la threat intelligence et l\'OSINT.',
+      'Legal, educational and defensive cyber-intelligence platform: understanding the Dark Web, Tor, threat intelligence and OSINT.',
+      'Plataforma de ciberinteligencia legal, educativa y defensiva: Dark Web, Tor, threat intelligence y OSINT.',
+      '合法・教育・防御目的のサイバーインテリジェンス基盤：ダークウェブ、Tor、脅威インテリジェンス、OSINT。',
+      'Легальная образовательная и оборонительная платформа киберразведки: даркнет, Tor, threat intelligence и OSINT.'
+    ),
+    context: L(
+      "« Explore the unknown. Understand the threat. » Vulgariser les menaces pour mieux s'en protéger, sans jamais faciliter d'usage malveillant.",
+      '"Explore the unknown. Understand the threat." Explaining threats to better defend against them, never enabling misuse.',
+      '«Explore the unknown. Understand the threat.» Divulgar las amenazas para protegerse mejor.',
+      '「Explore the unknown. Understand the threat.」脅威を理解して守るための教材。悪用は一切想定しない。',
+      '«Explore the unknown. Understand the threat.» Объяснять угрозы, чтобы лучше защищаться.'
+    ),
+    tasks: [
+      L('Contenus pédagogiques sur Tor et le Dark Web', 'Educational content on Tor and the Dark Web', 'Contenidos sobre Tor y la Dark Web', 'Tor とダークウェブの教材', 'Материалы о Tor и даркнете'),
+      L('Fiches menaces et threat intelligence', 'Threat sheets and threat intelligence', 'Fichas de amenazas', '脅威シートと脅威インテリジェンス', 'Карточки угроз'),
+      L('Méthodologie OSINT éthique', 'Ethical OSINT methodology', 'Metodología OSINT ética', '倫理的 OSINT 手法', 'Этичная методология OSINT')
+    ],
+    tech: ['Threat intel', 'OSINT', 'Tor', 'Web'],
+    skills: ['C6'],
+    docs: []
+  },
+  {
     id: 'portfolio', type: 'cours', period: '12/2026 →',
     title: L('Ce portfolio', 'This portfolio', 'Este portfolio', 'このポートフォリオ', 'Это портфолио'),
     summary: L(
@@ -292,9 +362,9 @@ const PROJECTS = [
 /* Parcours (career timeline)
    ⚠ Alternance en milieu militaire : ne rien publier sur les missions sans l'accord du maître d'alternance. */
 const TIMELINE = [
-  { when: '09/2025 → 2027', kind: 'edu',
+  { when: '09/2025 → 06/2027', kind: 'edu',
     title: L('BTS SIO option SISR — en alternance', 'BTS SIO (Networks & Systems) — work-study', 'BTS SIO (Redes y Sistemas) — alternancia', 'BTS SIO（ネットワーク・システム）— 企業研修', 'BTS SIO (сети и системы) — с практикой'),
-    where: 'Lycée Bellepierre (Marguerite Jauzelon) — Saint-Denis, La Réunion',
+    where: 'Lycée Marguerite Jauzelon (ex-Bellepierre) — Saint-Denis, La Réunion',
     text: L('Administration systèmes et réseaux, cybersécurité, support.', 'Systems and network administration, security, support.', 'Administración de sistemas y redes, seguridad, soporte.', 'システム・ネットワーク管理、セキュリティ、サポート。', 'Администрирование систем и сетей, безопасность, поддержка.') },
   { when: '18/08/2026 →', kind: 'pro',
     title: L('Alternance — ministère des Armées', 'Work-study — French Ministry of the Armed Forces', 'Alternancia — Ministerio de las Fuerzas Armadas', '企業研修 — フランス軍事省', 'Практика — Министерство вооружённых сил Франции'),
@@ -311,7 +381,15 @@ const TIMELINE = [
     text: L('TODO : missions du stage (doc à venir).', 'TODO: internship tasks.', 'TODO: tareas.', 'TODO：業務内容。', 'TODO: задачи.') },
   { when: '11 → 12/2026', kind: 'ap',
     title: L('AP 7 — GSB Frais & DMZ', 'AP 7 — GSB Expenses & DMZ', 'AP 7 — GSB Gastos y DMZ', 'AP 7 — GSB 経費と DMZ', 'AP 7 — GSB и DMZ'),
-    where: L('Îlot 3', 'Team 3', 'Grupo 3', 'チーム3', 'Группа 3'), text: L('Oral le 10/12/2026.', 'Oral exam on 10/12/2026.', 'Oral el 10/12/2026.', '2026年12月10日に口頭発表。', 'Защита 10.12.2026.') }
+    where: L('Îlot 3', 'Team 3', 'Grupo 3', 'チーム3', 'Группа 3'), text: L('Oral le 10/12/2026.', 'Oral exam on 10/12/2026.', 'Oral el 10/12/2026.', '2026年12月10日に口頭発表。', 'Защита 10.12.2026.') },
+  { when: '09/2023 → 06/2025', kind: 'edu',
+    title: L('Baccalauréat STI2D — mention Assez bien', 'STI2D baccalaureate (with honours)', 'Bachillerato STI2D — mención Bien', 'バカロレア STI2D（良）', 'Бакалавриат STI2D — с отличием'),
+    where: 'Lycée Gustave Eiffel — Bordeaux',
+    text: L('Sciences et technologies de l\'industrie et du développement durable.', 'Industrial science, technology and sustainable development.', 'Ciencias y tecnologías industriales y desarrollo sostenible.', '産業科学技術と持続可能な開発。', 'Промышленные науки, технологии и устойчивое развитие.') },
+  { when: '11/2024 → 06/2025 · 12/2025 →', kind: 'job',
+    title: L('Employé polyvalent — McDonald\'s', 'Crew member — McDonald\'s', 'Empleado polivalente — McDonald\'s', 'クルー — マクドナルド', 'Сотрудник — McDonald\'s'),
+    where: 'Saint-André-de-Cubzac, puis Saint-Denis',
+    text: L('Contrat étudiant en parallèle des études : cuisine, hygiène, gestion des stocks, travail en équipe sous pression.', 'Student job alongside studies: kitchen, hygiene, stock management, teamwork under pressure.', 'Trabajo estudiantil: cocina, higiene, stock, trabajo en equipo bajo presión.', '学業と両立：調理、衛生、在庫管理、プレッシャー下のチームワーク。', 'Работа во время учёбы: кухня, гигиена, учёт запасов, командная работа.') }
 ];
 
 /* Certifications — status : 'done' | 'progress' | 'planned' (TODO) */

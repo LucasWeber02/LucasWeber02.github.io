@@ -124,7 +124,8 @@ a { color: var(--lav); }
 @keyframes g1 { 0% { clip-path: inset(10% 0 60% 0); transform: translate(-3px, 0); } 50% { clip-path: inset(55% 0 15% 0); transform: translate(3px, 0); } 100% { clip-path: inset(30% 0 40% 0); transform: translate(-2px, 0); } }
 @keyframes g2 { 0% { clip-path: inset(60% 0 10% 0); transform: translate(3px, 0); } 50% { clip-path: inset(20% 0 50% 0); transform: translate(-3px, 0); } 100% { clip-path: inset(40% 0 30% 0); transform: translate(2px, 0); } }
 
-.btn { border: 1px solid var(--line); background: var(--surface-2); padding: 10px 18px; border-radius: 99px; cursor: pointer; font-weight: 500; transition: transform .25s var(--ease), box-shadow .25s, background .25s; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; color: var(--text); }
+.btn { border: 1px solid var(--line); background: var(--surface-2); padding: 10px 18px; border-radius: 99px; cursor: pointer; font-weight: 500; transition: transform .25s var(--ease), box-shadow .25s, background .25s; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; color: var(--text); white-space: nowrap; }
+.btn svg { width: 16px; height: 16px; flex: none; }
 .btn:hover { transform: translateY(-2px); box-shadow: var(--glow); }
 .btn.primary { background: linear-gradient(135deg, var(--lav), var(--mint)); color: var(--ink); border: 0; }
 .btn.small { padding: 6px 12px; font-size: 13px; }
