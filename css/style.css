@@ -332,6 +332,9 @@ body.classic #windows .win { pointer-events: auto; }
 .classic-footer { text-align: center; color: var(--faint); font-size: 13px; }
 .classic-footer button { background: none; border: 0; color: var(--muted); cursor: pointer; text-decoration: underline; margin: 0 6px; }
 
+body.disco { animation: disco 3s linear infinite; }
+@keyframes disco { to { filter: hue-rotate(360deg) saturate(1.6); } }
+
 /* ---------- Reduced motion ---------- */
 body.calm *, body.calm *::before, body.calm *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 @media (prefers-reduced-motion: reduce) { .ring, .arc, .scan, .dot, .nova-orb { animation: none !important; } }

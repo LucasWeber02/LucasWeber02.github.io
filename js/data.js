@@ -432,5 +432,7 @@ const ACHIEVEMENTS = [
   { id: 'theme', icon: '◐', title: L('Côté obscur', 'Dark side', 'Lado oscuro', 'ダークサイド', 'Тёмная сторона'), desc: L('Changer de thème', 'Switch theme', 'Cambiar de tema', 'テーマを切り替える', 'Сменить тему') },
   { id: 'chrome', icon: '▣', title: L('Multi-OS', 'Multi-OS', 'Multi-SO', 'マルチOS', 'Мульти-ОС'), desc: L('Changer le style des fenêtres', 'Change the window style', 'Cambiar el estilo de ventanas', 'ウィンドウ様式を変更', 'Сменить стиль окон') },
   { id: 'explorer', icon: '✧', title: L('Explorateur', 'Explorer', 'Explorador', '探検家', 'Исследователь'), desc: L('Visiter 6 sections', 'Visit 6 sections', 'Visitar 6 secciones', '6つのセクションを訪問', 'Посетить 6 разделов') },
+  { id: 'eggs', icon: '🥚', title: L("Chasseur d'easter eggs", 'Easter egg hunter', 'Cazador de easter eggs', 'イースターエッグハンター', 'Охотник за пасхалками'), desc: L('Trouver 5 commandes cachées', 'Find 5 hidden commands', 'Encontrar 5 comandos ocultos', '隠しコマンドを5つ発見', 'Найти 5 скрытых команд') },
+  { id: 'eggsall', icon: '♛', title: L('Maître des secrets', 'Master of secrets', 'Maestro de los secretos', '秘密の達人', 'Мастер секретов'), desc: L('Trouver toutes les commandes cachées', 'Find every hidden command', 'Encontrar todos los comandos ocultos', 'すべての隠しコマンドを発見', 'Найти все скрытые команды') },
   { id: 'konami', icon: '★', title: L('Old school', 'Old school', 'Old school', 'オールドスクール', 'Олдскул'), desc: L('Trouver le code secret', 'Find the secret code', 'Encontrar el código secreto', '隠しコマンドを見つける', 'Найти секретный код') }
 ];

@@ -4,6 +4,10 @@ window.Terminal = (() => {
   const out = [];          // lignes HTML déjà affichées
   const hist = [];         // historique des commandes
   let hpos = 0;
+  let refresh = () => {};
+  const started = Date.now();
+  const eggs = new Set(Store.get('eggs', []));
+  const later = (lines, step = 350, start = 0) => lines.forEach((l, i) => setTimeout(() => { out.push(l); refresh(); }, start + i * step));
   const PROMPT = `<span class="p">${PROFILE.handle.toLowerCase()}@portfolio:~$</span>`;
   const T = {
     fr: { help: 'Commandes disponibles', nf: 'commande introuvable', sudo: "Bien tenté. Cet incident sera signalé… à Lucas.", usage: 'usage', opened: 'ouverture de', unknown: 'section inconnue' },
@@ -15,7 +19,7 @@ window.Terminal = (() => {
   const L = () => T[S.lang] || T.en;
 
   const CMDS = {
-    help: { d: 'liste des commandes / commands', run: () => [`<span class="h">${L().help} :</span>`, ...Object.entries(CMDS).filter(([, c]) => !c.hidden).map(([k, c]) => `  <span class="p">${k.padEnd(13)}</span><span class="m">${c.d}</span>`)] },
+    help: { d: 'liste des commandes / commands', run: () => [`<span class="h">${L().help} :</span>`, ...Object.entries(CMDS).filter(([, c]) => !c.hidden).map(([k, c]) => `  <span class="p">${k.padEnd(13)}</span><span class="m">${c.d}</span>`), '', '<span class="w">🤫 Des commandes cachées existent… tape « secrets » pour suivre ta chasse.</span>'] },
     whoami: { d: 'qui suis-je / who am I', run: () => [`${esc(PROFILE.name)} — ${esc(tx(PROFILE.role))}`, `<span class="m">${esc(tx(PROFILE.location))}</span>`] },
     about: { d: 'à propos / about', run: () => [esc(tx(PROFILE.bio))] },
     ls: { d: 'lister les réalisations / list projects', run: () => PROJECTS.map(p => `<span class="term-link" data-project="${esc(p.id)}">${p.id.padEnd(18)}</span><span class="m">[${p.type}]</span> ${esc(tx(p.title))}`) },
@@ -48,9 +52,63 @@ window.Terminal = (() => {
     echo: { d: 'echo <texte>', run: a => [esc(a.join(' '))] },
     clear: { d: "effacer l'écran / clear", run: () => { out.length = 0; return null; } },
     exit: { d: 'fermer le terminal', run: () => { setTimeout(() => WM.close(WM.get('terminal')), 200); return ['logout']; } },
-    sudo: { d: '', hidden: true, run: () => { unlock('sudo'); return [`<span class="e">[sudo] ${esc(L().sudo)}</span>`]; } },
-    konami: { d: '', hidden: true, run: () => { setTimeout(secret, 100); return ['<span class="p">↑ ↑ ↓ ↓ ← → ← → B A</span>', '<span class="m">Old school.</span>']; } },
-    rm: { d: '', hidden: true, run: () => ['<span class="e">rm: permission denied — nice try 😉</span>'] }
+    sudo: { d: '', hidden: true, egg: true, run: () => { unlock('sudo'); return [`<span class="e">[sudo] ${esc(L().sudo)}</span>`]; } },
+    uptime: { d: 'temps passé sur le portfolio', run: () => { const m = Math.floor((Date.now() - started) / 60000), sec = Math.floor((Date.now() - started) / 1000) % 60; return [`up ${m} min ${sec} s — merci pour le temps passé ici 🙏`]; } },
+    cv: { d: 'ouvrir le CV', run: () => { setTimeout(() => WM.open('cv'), 150); return ['<span class="m">ouverture du CV…</span>']; } },
+    nova: { d: "parler à l'assistante NOVA", run: () => { setTimeout(() => WM.open('assistant'), 150); return ['<span class="m">NOVA se réveille…</span>']; } },
+    secrets: { d: 'combien de secrets as-tu trouvés ?', run: () => {
+      const total = Object.values(CMDS).filter(c => c.egg).length;
+      return [`<span class="h">${eggs.size} / ${total}</span> commandes cachées trouvées.`, eggs.size < total ? '<span class="m">Indices : pense aux films de hackers, aux trains, aux vaches, au café… et aux grands classiques du jeu vidéo.</span>' : '<span class="p">Tu as tout trouvé. Respect. 🏆</span>'];
+    } },
+    matrix: { d: '', hidden: true, egg: true, run: () => { setTimeout(matrixRain, 100); return ['<span class="p">Wake up, Lucas…</span>']; } },
+    hack: { d: '', hidden: true, egg: true, run: () => {
+      const tgt = 'mainframe.local';
+      later([
+        `<span class="m">[*] Initialisation de l'attaque sur ${tgt}…</span>`,
+        '[*] Contournement du pare-feu ......... <span class="p">OK</span>',
+        '[*] Injection du payload ............... <span class="p">OK</span>',
+        '[*] Décryptage des mots de passe ....... <span class="w">█████████░ 92%</span>',
+        '[*] Accès root ......................... <span class="p">ACCORDÉ</span>',
+        '<span class="e">[!] Alerte : un jury de BTS vous observe.</span>',
+        '<span class="h">Je plaisante 😄 Ici, on ne fait que du hacking éthique, dans un labo, avec autorisation.</span>'
+      ], 450);
+      return [];
+    } },
+    disco: { d: '', hidden: true, egg: true, run: () => { const on = document.body.classList.toggle('disco'); return [on ? '🪩 Mode disco activé ! (retape « disco » pour arrêter)' : 'Mode disco désactivé.']; } },
+    flip: { d: '', hidden: true, egg: true, run: () => { document.body.animate([{ transform: 'none' }, { transform: 'rotate(180deg)' }, { transform: 'rotate(180deg)' }, { transform: 'none' }], { duration: 2600, easing: 'ease-in-out' }); return ['(╯°□°)╯︵ ┻━┻']; } },
+    sl: { d: '', hidden: true, egg: true, run: () => { steamTrain(); return []; } },
+    cowsay: { d: '', hidden: true, egg: true, run: a => {
+      const msg = a.join(' ') || 'Meuh. Pense à mettre à jour ton pare-feu.';
+      const line = '─'.repeat(msg.length + 2);
+      return [` ╭${line}╮`, ` │ ${esc(msg)} │`, ` ╰${line}╯`, '        \\   ^__^', '         \\  (oo)\\_______', '            (__)\\       )\\/\\', '                ||----w |', '                ||     ||'];
+    } },
+    fortune: { d: '', hidden: true, egg: true, run: () => {
+      const f = [
+        'Un mot de passe, c\'est comme une brosse à dents : on ne le prête pas et on le change régulièrement.',
+        'Le maillon faible d\'un système, c\'est souvent celui qui est assis devant le clavier.',
+        'Pas de sauvegarde testée = pas de sauvegarde.',
+        'Le pare-feu le plus sûr est débranché. Il est aussi le plus inutile.',
+        'Mets à jour aujourd\'hui ce que l\'attaquant exploitera demain.',
+        'Le MFA ne rend pas invincible, mais il décourage beaucoup de monde.',
+        'Un bon pentester pense comme un attaquant et écrit comme un auditeur.',
+        'Il n\'y a pas de cloud, juste l\'ordinateur de quelqu\'un d\'autre.',
+        'Chiffre d\'abord, pose les questions ensuite.',
+        'La meilleure faille est celle qu\'on trouve avant les autres.'
+      ];
+      return ['🥠 ' + esc(f[Math.floor(Math.random() * f.length)])];
+    } },
+    coffee: { d: '', hidden: true, egg: true, run: () => ['      ( (', '       ) )', '    ........', '    |      |]', '    \\      /', "     `----'", '<span class="e">HTTP 418 — I\'m a teapot.</span> Pas de café ici, que du thé. ☕'] },
+    '42': { d: '', hidden: true, egg: true, run: () => ['La réponse à la grande question sur la vie, l\'univers et le reste.', '<span class="m">…mais quelle était la question ?</span>'] },
+    ssh: { d: '', hidden: true, egg: true, run: a => [`ssh: connect to host ${esc(a[0] || 'jury')} port 22: <span class="e">Connection refused</span>`, '<span class="m">Pour accéder au jury, il faudra passer par l\'oral. 😉</span>'] },
+    selfdestruct: { d: '', hidden: true, egg: true, run: () => {
+      later(['<span class="e">⚠ AUTODESTRUCTION DANS 3…</span>', '<span class="e">2…</span>', '<span class="e">1…</span>'], 800);
+      setTimeout(() => { document.body.animate([{ transform: 'translate(0,0)' }, { transform: 'translate(-8px,4px)' }, { transform: 'translate(8px,-4px)' }, { transform: 'translate(-6px,-3px)' }, { transform: 'translate(0,0)' }], { duration: 500, iterations: 2 }); out.push('<span class="p">…Annulé. On a eu chaud. Les sauvegardes sont intactes. 😮‍💨</span>'); refresh(); }, 2500);
+      return [];
+    } },
+    jarvis: { d: '', hidden: true, egg: true, run: () => { setTimeout(() => WM.open('assistant'), 900); return ['<span class="m">JARVIS a été renommé NOVA. Redirection…</span>']; } },
+    bonjour: { d: '', hidden: true, egg: true, run: () => [`Bonjour ! 👋 Il est ${fmtTime(PROFILE.timezone, { second: undefined })} à La Réunion. Tape « help » pour commencer.`] },
+    konami: { d: '', hidden: true, egg: true, run: () => { setTimeout(secret, 100); return ['<span class="p">↑ ↑ ↓ ↓ ← → ← → B A</span>', '<span class="m">Old school.</span>']; } },
+    rm: { d: '', hidden: true, egg: true, run: () => ['<span class="e">rm: permission denied — nice try 😉</span>'] }
   };
 
   function exec(line) {
@@ -59,7 +117,15 @@ window.Terminal = (() => {
     if (!raw) return;
     hist.push(raw); hpos = hist.length;
     const [cmd, ...args] = raw.split(/\s+/);
-    const c = CMDS[cmd.toLowerCase()];
+    const ALIAS = { hello: 'bonjour', salut: 'bonjour', hi: 'bonjour', 'self-destruct': 'selfdestruct', cafe: 'coffee', 'café': 'coffee', moo: 'cowsay' };
+    const key = ALIAS[cmd.toLowerCase()] || cmd.toLowerCase();
+    const c = CMDS[key];
+    if (c && c.egg && !eggs.has(key)) {
+      eggs.add(key); Store.set('eggs', [...eggs]);
+      const total = Object.values(CMDS).filter(x => x.egg).length;
+      if (eggs.size >= 5) unlock('eggs');
+      if (eggs.size >= total) unlock('eggsall');
+    }
     const res = c ? c.run(args) : [`<span class="e">${esc(cmd)}: ${L().nf}</span> <span class="m">(help)</span>`];
     if (res) out.push(...res);
   }
@@ -69,6 +135,7 @@ window.Terminal = (() => {
     body.innerHTML = `<div class="term-out"></div><div class="term-line">${PROMPT}<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="commande"></div>`;
     const outEl = $('.term-out', body), input = $('input', body);
     const sync = () => { outEl.innerHTML = out.join('\n'); body.scrollTop = body.scrollHeight; };
+    refresh = () => { if (outEl.isConnected) sync(); };
     sync();
     input.addEventListener('keydown', e => {
       if (e.key === 'Enter') { exec(input.value); input.value = ''; sync(); }
@@ -86,6 +153,43 @@ window.Terminal = (() => {
     });
     body.addEventListener('click', ev => { if (!ev.target.closest('[data-project]') && !getSelection().toString()) input.focus(); });
     input.focus({ preventScroll: true });
+  }
+
+  function matrixRain() {
+    if (S.calm) return;
+    const c = document.createElement('canvas');
+    c.style.cssText = 'position:fixed;inset:0;z-index:850;pointer-events:none;transition:opacity 1s';
+    document.body.appendChild(c);
+    const x = c.getContext('2d'), W = c.width = innerWidth, H = c.height = innerHeight, fs = 16;
+    const cols = Math.ceil(W / fs), drops = Array(cols).fill(0).map(() => Math.random() * -40);
+    const chars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789LUCASWEBER';
+    const pal = ['#c4b5fd', '#99f6e4', '#fdba8c', '#f9a8d4', '#a5d8ff'];
+    let raf;
+    const draw = () => {
+      x.fillStyle = 'rgba(10,12,22,.12)'; x.fillRect(0, 0, W, H);
+      x.font = fs + 'px monospace';
+      drops.forEach((d, i) => {
+        x.fillStyle = pal[i % pal.length];
+        x.fillText(chars[Math.floor(Math.random() * chars.length)], i * fs, d * fs);
+        drops[i] = d * fs > H && Math.random() > .975 ? 0 : d + 1;
+      });
+      raf = requestAnimationFrame(draw);
+    };
+    draw();
+    setTimeout(() => { c.style.opacity = '0'; setTimeout(() => { cancelAnimationFrame(raf); c.remove(); }, 1000); }, 5000);
+  }
+
+  function steamTrain() {
+    const art = ['      ====        ________                ___________ ', '  _D _|  |_______/        \\__I_I_____===__|_________| ', '   |(_)---  |   H\\________/ |   |        =|___ ___|   ', '   /     |  |   H  |  |     |   |         ||_| |_||   ', '  |      |  |   H  |__--------------------| [___] |   ', '  | ________|___H__/__|_____/[][]~\\_______|       |   ', '  |/ |   |-----------I_____I [][] []  D   |=======|__ ', '__/ =| o |=-~~\\  /~~\\  /~~\\  /~~\\ ____Y___________|__ ', ' |/-=|___|=    ||    ||    ||    |_____/~\\___/        ', '  \\_/      \\O=====O=====O=====O_/      \\_/            '];
+    const width = 64, idx = out.length;
+    out.push('');
+    let pos = width;
+    const tick = setInterval(() => {
+      out[idx] = art.map(l => (' '.repeat(Math.max(0, pos)) + l).slice(Math.max(0, -pos), Math.max(0, -pos) + width)).join('\n');
+      refresh();
+      pos -= 2;
+      if (pos < -art[0].length) { clearInterval(tick); out[idx] = '<span class="m">🚂 Tchou tchou ! (tu voulais taper « ls », non ?)</span>'; refresh(); }
+    }, 60);
   }
 
   return {
