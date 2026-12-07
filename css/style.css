@@ -146,6 +146,7 @@ a { color: var(--lav); }
 .dock-item svg { width: 21px; height: 21px; }
 .dock-item:hover { transform: translateY(-6px) scale(1.12); background: color-mix(in srgb, var(--c, var(--lav)) 22%, transparent); }
 .dock-item.open::after { content: ''; position: absolute; bottom: 2px; width: 4px; height: 4px; border-radius: 50%; background: var(--c, var(--lav)); }
+.dock-item.minimized::after { opacity: .45; width: 10px; border-radius: 3px; }
 .dock-item .tip { position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translate(-50%, 4px); white-space: nowrap; font-size: 12px; padding: 4px 9px; border-radius: 7px; background: var(--text); color: var(--bg); opacity: 0; pointer-events: none; transition: .2s var(--ease); }
 .dock-item:hover .tip, .dock-item:focus-visible .tip { opacity: 1; transform: translate(-50%, 0); }
 .dock-item .key { position: absolute; top: 3px; right: 5px; font-size: 9px; font-family: var(--mono); color: var(--faint); }
@@ -357,7 +358,8 @@ body.calm *, body.calm *::before, body.calm *::after { animation-duration: .001m
   .win-bar { cursor: default; }
   .cv-cols { grid-template-columns: 1fr; }
   .legal-links { display: none; }
-  .dock-item { width: 42px; height: 42px; } .dock-item .key, .dock-item .tip { display: none; }
+  .dock-item { width: 42px; height: 42px; } .dock-item .key, .dock-item.minimized::after { opacity: .45; width: 10px; border-radius: 3px; }
+.dock-item .tip { display: none; }
   .dock { left: 8px; right: 8px; transform: none; justify-content: flex-start; }
   .win-body { padding: 18px 16px 24px; }
   #toasts { top: auto; bottom: calc(var(--dock) + 18px); left: 12px; right: 12px; }

@@ -22,18 +22,18 @@ const PROFILE = {
     'Учёба с практикой — открыт для предложений в кибербезопасности'
   ),
   role: L(
-    'Étudiant BTS SIO option SISR · Futur ingénieur cybersécurité offensive',
-    'BTS SIO student (Networks & Systems) · Future offensive security engineer',
-    'Estudiante BTS SIO (Redes y Sistemas) · Futuro ingeniero en ciberseguridad ofensiva',
-    'BTS SIO 学生（ネットワーク・システム専攻）· 攻撃系セキュリティエンジニア志望',
-    'Студент BTS SIO (сети и системы) · Будущий инженер по наступательной кибербезопасности'
+    'Étudiant BTS SIO option SISR · Futur ingénieur en hacking éthique & IA',
+    'BTS SIO student (Networks & Systems) · Future ethical hacking & AI engineer',
+    'Estudiante BTS SIO (Redes y Sistemas) · Futuro ingeniero en hacking ético e IA',
+    'BTS SIO 学生（ネットワーク・システム専攻）· エシカルハッキング＆AI エンジニア志望',
+    'Студент BTS SIO (сети и системы) · Будущий инженер по этичному хакингу и ИИ'
   ),
   bio: L(
-    "Je suis en BTS Services Informatiques aux Organisations, option Solutions d'Infrastructure, Systèmes et Réseaux, en alternance. Je construis, je casse et je sécurise : pare-feux, supervision, inventaire de parc, laboratoire virtualisé. Mon objectif : devenir ingénieur en cybersécurité offensive, pour attaquer les systèmes avant les vrais attaquants.",
-    "I'm a work-study student in the French BTS SIO, specialising in infrastructure, systems and networks. I build, break and secure: firewalls, monitoring, asset management, a virtual lab. My goal: become an offensive security engineer, attacking systems before real attackers do.",
-    'Estudio el BTS SIO en alternancia, especialidad infraestructura, sistemas y redes. Construyo, rompo y aseguro: cortafuegos, supervisión, inventario, laboratorio virtual. Mi objetivo: ser ingeniero en ciberseguridad ofensiva.',
-    'フランスの BTS SIO（インフラ・システム・ネットワーク専攻）を企業研修と並行して学んでいます。ファイアウォール、監視、資産管理、仮想ラボを構築し、壊し、守ります。目標は攻撃系セキュリティエンジニアになることです。',
-    'Учусь на BTS SIO по специальности «инфраструктура, системы и сети», совмещая учёбу с работой. Строю, ломаю и защищаю: межсетевые экраны, мониторинг, учёт оборудования, виртуальная лаборатория. Моя цель — стать инженером по наступательной кибербезопасности.'
+    "Je suis en BTS Services Informatiques aux Organisations, option Solutions d'Infrastructure, Systèmes et Réseaux, en alternance. Je construis, je casse et je sécurise : pare-feux, supervision, inventaire de parc, laboratoire virtualisé. Mon objectif : devenir ingénieur en cybersécurité, spécialisé en hacking éthique et en intelligence artificielle, pour trouver les failles avant les vrais attaquants.",
+    "I'm a work-study student in the French BTS SIO, specialising in infrastructure, systems and networks. I build, break and secure: firewalls, monitoring, asset management, a virtual lab. My goal: become a cybersecurity engineer specialising in ethical hacking and artificial intelligence, finding flaws before real attackers do.",
+    'Estudio el BTS SIO en alternancia, especialidad infraestructura, sistemas y redes. Construyo, rompo y aseguro: cortafuegos, supervisión, inventario, laboratorio virtual. Mi objetivo: ser ingeniero en ciberseguridad, especializado en hacking ético e inteligencia artificial.',
+    'フランスの BTS SIO（インフラ・システム・ネットワーク専攻）を企業研修と並行して学んでいます。ファイアウォール、監視、資産管理、仮想ラボを構築し、壊し、守ります。目標は、エシカルハッキングと人工知能を専門とするセキュリティエンジニアになることです。',
+    'Учусь на BTS SIO по специальности «инфраструктура, системы и сети», совмещая учёбу с работой. Строю, ломаю и защищаю: межсетевые экраны, мониторинг, учёт оборудования, виртуальная лаборатория. Моя цель — стать инженером по кибербезопасности со специализацией в этичном хакинге и искусственном интеллекте.'
   ),
   // TODO : à compléter (laisser '' pour masquer)
   email: 'lucas.weber974@yahoo.com',
@@ -65,8 +65,8 @@ const DRIVING = L('Permis B', 'Driving licence (B)', 'Carné de conducir B', '�
 const ROADMAP = [
   { when: '2025 → 2027', state: 'now', title: L('BTS SIO SISR en alternance', 'BTS SIO (Networks & Systems), work-study', 'BTS SIO (Redes y Sistemas), alternancia', 'BTS SIO（ネットワーク・システム）企業研修', 'BTS SIO (сети и системы), с практикой'), text: L('Bases solides en systèmes, réseaux et sécurité.', 'Solid foundations in systems, networks and security.', 'Bases sólidas en sistemas, redes y seguridad.', 'システム・ネットワーク・セキュリティの基礎。', 'Прочная база в системах, сетях и безопасности.') },
   { when: '2027 → 2028', state: 'next', title: L('Licence 3 en alternance — cybersécurité', 'Bachelor (L3), work-study — cybersecurity', 'Licenciatura (L3) en alternancia — ciberseguridad', '学士3年（L3）企業研修 — サイバーセキュリティ', 'Бакалавриат (L3) с практикой — кибербезопасность'), text: L("Je recherche une alternance en cybersécurité à La Réunion pour la rentrée 2027.", 'Looking for a cybersecurity work-study position on Réunion Island for autumn 2027.', 'Busco una alternancia en ciberseguridad en La Reunión para 2027.', '2027年度、レユニオンでのサイバーセキュリティ企業研修先を探しています。', 'Ищу практику в кибербезопасности на Реюньоне с осени 2027.') },
-  { when: '2028 → 2030', state: 'next', title: L('Master en cybersécurité', "Master's in cybersecurity", 'Máster en ciberseguridad', 'サイバーセキュリティ修士', 'Магистратура по кибербезопасности'), text: L('Spécialisation en sécurité offensive : pentest, red team, analyse de vulnérabilités.', 'Specialising in offensive security: pentest, red team, vulnerability research.', 'Especialización en seguridad ofensiva: pentest, red team.', '攻撃系セキュリティに特化：ペンテスト、レッドチーム、脆弱性分析。', 'Специализация: пентест, red team, анализ уязвимостей.') },
-  { when: L('Objectif long terme', 'Long-term goal', 'Objetivo a largo plazo', '長期目標', 'Долгосрочная цель'), state: 'goal', title: L('Doctorat en cybersécurité', 'PhD in cybersecurity', 'Doctorado en ciberseguridad', 'サイバーセキュリティ博士', 'Докторантура по кибербезопасности'), text: L("Aller jusqu'à la recherche, par exemple avec une thèse en partenariat avec une entreprise (CIFRE).", 'Go all the way to research, for instance with an industry-partnered PhD (CIFRE).', 'Llegar a la investigación, por ejemplo con una tesis en empresa (CIFRE).', '研究の道へ。例えば企業連携型の博士課程（CIFRE）。', 'Дойти до науки, например через диссертацию в партнёрстве с компанией (CIFRE).') }
+  { when: '2028 → 2030', state: 'next', title: L('Master en cybersécurité', "Master's in cybersecurity", 'Máster en ciberseguridad', 'サイバーセキュリティ修士', 'Магистратура по кибербезопасности'), text: L('Double spécialisation : hacking éthique (pentest, red team) et IA appliquée à la cybersécurité.', 'Dual specialisation: ethical hacking (pentest, red team) and AI applied to cybersecurity.', 'Doble especialización: hacking ético (pentest, red team) e IA aplicada a la ciberseguridad.', '二つの専門：エシカルハッキング（ペンテスト・レッドチーム）とセキュリティへの AI 応用。', 'Две специализации: этичный хакинг (пентест, red team) и ИИ в кибербезопасности.') },
+  { when: L('Objectif long terme', 'Long-term goal', 'Objetivo a largo plazo', '長期目標', 'Долгосрочная цель'), state: 'goal', title: L('Doctorat en cybersécurité', 'PhD in cybersecurity', 'Doctorado en ciberseguridad', 'サイバーセキュリティ博士', 'Докторантура по кибербезопасности'), text: L("Une thèse à la croisée de l'IA et du hacking éthique (sécurité des modèles d'IA, attaques et défenses assistées par IA), par exemple en partenariat avec une entreprise (CIFRE).", 'A thesis where AI meets ethical hacking (AI model security, AI-assisted attack and defence), for instance industry-partnered (CIFRE).', 'Una tesis entre IA y hacking ético (seguridad de modelos de IA, ataques y defensas con IA), por ejemplo en empresa (CIFRE).', 'AI とエシカルハッキングの交差点で研究（AI モデルの安全性、AI を使った攻撃と防御）。例えば企業連携型（CIFRE）。', 'Диссертация на стыке ИИ и этичного хакинга (безопасность моделей ИИ, атаки и защита с ИИ), например с компанией (CIFRE).') }
 ];
 
 /* Compétences du bloc 1 évaluées à l'épreuve E5 */
@@ -92,6 +92,12 @@ const SKILL_SPACES = [
     title: L('Ingénierie réseau', 'Networking Engineering', 'Ingeniería de redes', 'ネットワークエンジニアリング', 'Сетевая инженерия'),
     desc: L('Concevoir, superviser et faire vivre le réseau.', 'Design, monitor and run the network.', 'Diseñar, supervisar y operar la red.', 'ネットワークの設計・監視・運用。', 'Проектирование, мониторинг и эксплуатация сети.'),
     skills: [['TCP/IP & routage', 70], ['Zabbix / SNMP', 65], ['VMware', 65], ['Debian / Linux', 70], ['GLPI / OCS', 65], ['DNS / DHCP', 60]]
+  },
+  {
+    id: 'ai', color: 'pink',
+    title: L('Intelligence artificielle', 'Artificial intelligence', 'Inteligencia artificial', '人工知能', 'Искусственный интеллект'),
+    desc: L("Utiliser l'IA, et la sécuriser.", 'Use AI, and secure it.', 'Usar la IA y asegurarla.', 'AI を使い、AI を守る。', 'Использовать ИИ и защищать его.'),
+    skills: [['LLM en local (NOVA)', 50], ['Python pour l\'IA', 45], ['Prompt engineering', 60], ['Sécurité des IA (prompt injection)', 35]]
   },
   {
     id: 'dev', color: 'peach',

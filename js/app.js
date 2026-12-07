@@ -98,7 +98,7 @@ R.skills = () => `
   <h2 class="w-h">${t('nav.skills')}</h2><p class="w-sub">${t('skills.intro')}</p>
   <div class="grid g3">${SKILL_SPACES.map(sp => `
     <div class="card space hover c-${sp.color === 'lavender' ? 'lav' : sp.color}">
-      <div class="space-head"><span class="space-icon">${ICONS[sp.id === 'cyber' ? 'shield' : sp.id === 'network' ? 'net' : 'code']}</span><h3>${txt(sp.title)}</h3></div>
+      <div class="space-head"><span class="space-icon">${ICONS[{ cyber: 'shield', network: 'net', dev: 'code', ai: 'assistant' }[sp.id]]}</span><h3>${txt(sp.title)}</h3></div>
       <p>${txt(sp.desc)}</p>
       ${sp.skills.map(([n, v]) => `<div class="bar"><div class="bar-top"><span>${esc(n)}</span><span>${v}%</span></div><div class="bar-track"><div class="bar-fill" style="--v:${v}%"></div></div></div>`).join('')}
     </div>`).join('')}
@@ -303,6 +303,7 @@ const WM = {
     w = document.createElement('div');
     w.className = 'win';
     w.dataset.id = id;
+    w.dataset.opened = Date.now();
     w.setAttribute('role', 'dialog');
     w.setAttribute('aria-label', label);
     w.style.cssText = `left:${x}px;top:${y}px;width:${ww}px;height:${hh}px`;
@@ -468,7 +469,7 @@ function buildDock() {
   updateDock();
 }
 function updateDock() {
-  $$('.dock-item').forEach(b => b.classList.toggle('open', !!WM.get(b.dataset.open)));
+  $$('.dock-item').forEach(b => { const w = WM.get(b.dataset.open); b.classList.toggle('open', !!w); b.classList.toggle('minimized', !!w && w.classList.contains('min')); });
 }
 function renderClassic() {
   const ids = ['profile', 'skills', 'projects', 'timeline', 'certifs', 'veille', 'synthese', 'contact'];
@@ -560,11 +561,23 @@ function boot(done) {
 /* ==========================================================================
    Évènements
    ========================================================================== */
+let lastDock = { id: null, t: 0 };
 function bindEvents() {
   document.addEventListener('click', e => {
     const tgt = e.target;
     const open = tgt.closest('[data-open]');
-    if (open) { WM.open(open.dataset.open); return; }
+    if (open) {
+      // Double-clic (ou double-tap) sur une icône du dock : réduit la fenêtre
+      if (open.classList.contains('dock-item')) {
+        const id = open.dataset.open, now = Date.now(), w = WM.get(id);
+        if (w && lastDock.id === id && now - lastDock.t < 380 && now - (+w.dataset.opened || 0) > 380) {
+          w.classList.add('min'); const top = WM.top(); if (top) WM.focus(top); updateDock();
+          lastDock = { id: null, t: 0 }; return;
+        }
+        lastDock = { id, t: now };
+      }
+      WM.open(open.dataset.open); return;
+    }
     const proj = tgt.closest('[data-project]');
     if (proj) { e.preventDefault(); WM.open('project:' + proj.dataset.project); return; }
     const act = tgt.closest('.win-ctrls button');
