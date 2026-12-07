@@ -218,6 +218,13 @@ a { color: var(--lav); }
 .profile-top { display: flex; gap: 20px; align-items: center; margin-bottom: 18px; }
 .avatar { width: 84px; height: 84px; border-radius: 24px; flex: none; display: grid; place-items: center; font-size: 30px; font-weight: 700; color: var(--ink); background: linear-gradient(135deg, var(--lav), var(--mint) 60%, var(--peach)); box-shadow: var(--glow); }
 .lead { font-size: 15.5px; }
+.road { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 128px), 1fr)); gap: 10px; counter-reset: st; }
+.road-step { position: relative; padding: 14px; border-radius: var(--r-s); border: 1px solid var(--line); background: var(--surface-2); }
+.road-step b { display: block; margin: 4px 0; font-size: 14.5px; }
+.road-step p { margin: 0; font-size: 13px; color: var(--muted); }
+.road-step.now { border-color: color-mix(in srgb, var(--mint) 60%, transparent); box-shadow: inset 0 3px 0 var(--mint); }
+.road-step.goal { background: linear-gradient(135deg, color-mix(in srgb, var(--lav) 18%, transparent), color-mix(in srgb, var(--peach) 14%, transparent)); border-color: color-mix(in srgb, var(--lav) 55%, transparent); }
+.road-step.goal b::after { content: ' ★'; color: var(--lemon); }
 
 .space { --c: var(--lav); }
 .space-head { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }

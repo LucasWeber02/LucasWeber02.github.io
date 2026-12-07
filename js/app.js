@@ -86,6 +86,8 @@ R.profile = () => `
     <div class="fact"><b>${t('profile.goal')}</b>${t('profile.goalText')}</div>
     <div class="fact"><b>GitHub</b>${ext(PROFILE.github, '@' + PROFILE.handle)}</div>
   </div>
+  <h3 class="w-h2">${t('profile.road')}</h3>
+  <div class="road">${ROADMAP.map(r => `<div class="road-step ${r.state}"><span class="tl-when">${txt(r.when)}</span><b>${txt(r.title)}</b><p>${txt(r.text)}</p></div>`).join('')}</div>
   <div class="chips" style="margin-top:20px">
     <button class="btn small" data-open="projects">${ICONS.projects} ${t('nav.projects')}</button>
     <button class="btn small" data-open="cv">${ICONS.cv} ${t('nav.cv')}</button>
@@ -252,7 +254,7 @@ R.security = () => `<h2 class="w-h">${t('nav.security')}</h2><div class="prose">
 
 /* Registre : clé i18n, icône, taille, couleur dock */
 const SECTIONS = {
-  profile: { key: 'nav.profile', w: 640, h: 560, c: 'var(--lav)' },
+  profile: { key: 'nav.profile', w: 760, h: 600, c: 'var(--lav)' },
   skills: { key: 'nav.skills', w: 860, h: 640, c: 'var(--mint)' },
   projects: { key: 'nav.projects', w: 880, h: 660, c: 'var(--peach)' },
   timeline: { key: 'nav.timeline', w: 640, h: 560, c: 'var(--sky)' },
