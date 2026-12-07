@@ -261,6 +261,8 @@ table.syn { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width
 .syn tbody tr:not(.grp):hover { background: color-mix(in srgb, var(--lav) 8%, transparent); cursor: pointer; }
 .legend { display: grid; gap: 6px; margin-top: 14px; font-size: 13px; color: var(--muted); }
 .legend b { font-family: var(--mono); color: var(--text); margin-right: 6px; }
+.legend summary { cursor: pointer; padding: 4px 0; }
+.legend details .list { margin: 4px 0 8px; font-size: 13px; }
 
 .ach { display: flex; gap: 12px; align-items: center; opacity: .45; filter: grayscale(1); }
 .ach.on { opacity: 1; filter: none; }

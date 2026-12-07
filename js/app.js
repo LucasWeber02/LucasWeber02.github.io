@@ -175,7 +175,7 @@ R.synthese = () => {
       return `<tr class="grp"><td colspan="${BTS_SKILLS.length + 1}">${label}</td></tr>` + rows.map(p => `<tr data-project="${esc(p.id)}"><td>${txt(p.title)}<br><span class="tl-when">${esc(p.period)}</span></td>${BTS_SKILLS.map(s => `<td>${p.skills.includes(s.id) ? '<span class="ok" aria-label="oui">✓</span>' : ''}</td>`).join('')}</tr>`).join('');
     }).join('')}</tbody>
   </table></div>
-  <div class="legend">${BTS_SKILLS.map(s => `<div><b>${s.id}</b>${txt(s.label)}</div>`).join('')}</div>
+  <div class="legend">${BTS_SKILLS.map(s => `<details><summary><b>${s.id}</b>${txt(s.label)}</summary><ul class="list">${(s.details || []).map(d => `<li>${txt(d)}</li>`).join('')}</ul></details>`).join('')}</div>
   <p style="margin-top:18px"><a class="btn small" href="${esc(PROFILE.synthesePdf)}" target="_blank" rel="noopener">${ICONS.download} ${t('g.download')}</a></p>`;
 };
 
