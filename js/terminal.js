@@ -56,9 +56,15 @@ window.Terminal = (() => {
     uptime: { d: 'temps passé sur le portfolio', run: () => { const m = Math.floor((Date.now() - started) / 60000), sec = Math.floor((Date.now() - started) / 1000) % 60; return [`up ${m} min ${sec} s — merci pour le temps passé ici 🙏`]; } },
     cv: { d: 'ouvrir le CV', run: () => { setTimeout(() => WM.open('cv'), 150); return ['<span class="m">ouverture du CV…</span>']; } },
     nova: { d: "parler à l'assistante NOVA", run: () => { setTimeout(() => WM.open('assistant'), 150); return ['<span class="m">NOVA se réveille…</span>']; } },
-    secrets: { d: 'combien de secrets as-tu trouvés ?', run: () => {
+    secrets: { d: 'combien de secrets as-tu trouvés ? (--reveal pour tricher)', run: a => {
+      if (a[0] === '--reveal' || a[0] === '-r') {
+        const list = Object.entries(CMDS).filter(([, c]) => c.egg);
+        return ['<span class="w">⚠ Mode triche activé. Voici toutes les commandes cachées :</span>',
+          ...list.map(([k]) => `  ${eggs.has(k) ? '<span class="p">[x]</span>' : '<span class="m">[ ]</span>'} ${k}`),
+          '<span class="m">Astuce : cowsay accepte un texte, ex. « cowsay salut ». Alias : hello, salut, café, moo.</span>'];
+      }
       const total = Object.values(CMDS).filter(c => c.egg).length;
-      return [`<span class="h">${eggs.size} / ${total}</span> commandes cachées trouvées.`, eggs.size < total ? '<span class="m">Indices : pense aux films de hackers, aux trains, aux vaches, au café… et aux grands classiques du jeu vidéo.</span>' : '<span class="p">Tu as tout trouvé. Respect. 🏆</span>'];
+      return [`<span class="h">${eggs.size} / ${total}</span> commandes cachées trouvées.`, eggs.size < total ? '<span class="m">Indices : films de hackers, trains, vaches, café, grands classiques du jeu vidéo… ou « secrets --reveal » pour tricher.</span>' : '<span class="p">Tu as tout trouvé. Respect. 🏆</span>'];
     } },
     matrix: { d: '', hidden: true, egg: true, run: () => { setTimeout(matrixRain, 100); return ['<span class="p">Wake up, Lucas…</span>']; } },
     hack: { d: '', hidden: true, egg: true, run: () => {
