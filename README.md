@@ -18,3 +18,7 @@ Cherche `TODO` pour voir ce qu'il reste à compléter. Les textes de l'interface
 
 ## Raccourcis
 `1`–`9` sections · `T` terminal · `N` assistante NOVA · `D` thème · `L` langue · `Esc` fermer · `?` aide
+
+## Après chaque modification
+Change le numéro `?v=` des balises `<script>` et `<link>` dans `index.html` (ex. la date du jour),
+sinon les navigateurs peuvent garder l'ancienne version en cache.
