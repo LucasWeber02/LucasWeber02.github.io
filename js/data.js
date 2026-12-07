@@ -386,7 +386,7 @@ const TIMELINE = [
     title: L('Baccalauréat STI2D — mention Assez bien', 'STI2D baccalaureate (with honours)', 'Bachillerato STI2D — mención Bien', 'バカロレア STI2D（良）', 'Бакалавриат STI2D — с отличием'),
     where: 'Lycée Gustave Eiffel — Bordeaux',
     text: L('Sciences et technologies de l\'industrie et du développement durable.', 'Industrial science, technology and sustainable development.', 'Ciencias y tecnologías industriales y desarrollo sostenible.', '産業科学技術と持続可能な開発。', 'Промышленные науки, технологии и устойчивое развитие.') },
-  { when: '11/2024 → 06/2025 · 12/2025 →', kind: 'job',
+  { when: '11/2024 → 06/2025 · 12/2025 → 19/08/2026', kind: 'job',
     title: L('Employé polyvalent — McDonald\'s', 'Crew member — McDonald\'s', 'Empleado polivalente — McDonald\'s', 'クルー — マクドナルド', 'Сотрудник — McDonald\'s'),
     where: 'Saint-André-de-Cubzac, puis Saint-Denis',
     text: L('Contrat étudiant en parallèle des études : cuisine, hygiène, gestion des stocks, travail en équipe sous pression.', 'Student job alongside studies: kitchen, hygiene, stock management, teamwork under pressure.', 'Trabajo estudiantil: cocina, higiene, stock, trabajo en equipo bajo presión.', '学業と両立：調理、衛生、在庫管理、プレッシャー下のチームワーク。', 'Работа во время учёбы: кухня, гигиена, учёт запасов, командная работа.') }
