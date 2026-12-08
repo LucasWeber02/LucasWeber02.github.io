@@ -10,6 +10,7 @@ const LANGS = [
 
 const I18N = {
   fr: {
+    'legal.full': 'Lire la version complète',
     'nav.profile': 'Profil', 'nav.skills': 'Compétences', 'nav.projects': 'Réalisations', 'nav.timeline': 'Parcours',
     'nav.certifs': 'Certifications', 'nav.veille': 'Veille', 'nav.synthese': 'Tableau E5', 'nav.cv': 'CV',
     'nav.contact': 'Contact', 'nav.terminal': 'Terminal', 'nav.assistant': 'NOVA', 'nav.achievements': 'Succès',
@@ -43,12 +44,13 @@ const I18N = {
     'keys.title': 'Raccourcis clavier', 'keys.sections': 'Ouvrir une section', 'keys.term': 'Terminal', 'keys.nova': 'Assistant NOVA',
     'keys.theme': 'Thème clair / sombre', 'keys.lang': 'Langue suivante', 'keys.close': 'Fermer la fenêtre active', 'keys.help': 'Cette aide',
     'term.welcome': 'Terminal LucasWeber02 — tapez « help » pour la liste des commandes.',
-    'legal.body': '<h3>Éditeur</h3><p>Lucas Weber, étudiant — site personnel non commercial réalisé dans le cadre du BTS SIO.</p><p>Contact : voir la section Contact.</p><h3>Hébergement</h3><p>GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p><h3>Propriété intellectuelle</h3><p>Les contenus de ce site sont la propriété de leur auteur, sauf mention contraire. Les marques citées appartiennent à leurs propriétaires.</p>',
+    'legal.body': '<h3>Éditeur</h3><p>Lucas Weber, étudiant — site personnel non commercial réalisé dans le cadre du BTS SIO.</p><p>Directeur de la publication : Lucas Weber. Contact : lucas.weber974@yahoo.com</p><h3>Hébergement</h3><p>GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p><h3>Propriété intellectuelle</h3><p>Les contenus de ce site sont la propriété de leur auteur, sauf mention contraire. Les marques citées appartiennent à leurs propriétaires.</p><h3>Confidentialité de l\'alternance</h3><p>Aucune information confidentielle liée à un employeur ou à un organisme d\'accueil n\'est publiée sur ce site.</p>',
     'privacy.body': '<h3>Aucune donnée collectée</h3><p>Ce site ne dépose aucun cookie, n\'utilise aucun outil de mesure d\'audience et ne charge aucune ressource tierce (polices auto-hébergées).</p><h3>Stockage local</h3><p>Vos préférences (langue, thème, succès) sont conservées uniquement dans votre navigateur (localStorage) et ne quittent jamais votre appareil. Vous pouvez les effacer ici :</p>',
     'privacy.clear': 'Effacer mes préférences', 'privacy.cleared': 'Préférences effacées.',
     'security.body': '<h3>Sécurité by design</h3><ul><li>Site 100 % statique : pas de base de données ni de formulaire serveur.</li><li>Politique de sécurité du contenu (CSP) stricte : seuls les scripts du site s\'exécutent.</li><li>HTTPS imposé par l\'hébergeur.</li><li>Aucune dépendance JavaScript externe, polices hébergées localement.</li><li>Liens externes ouverts avec rel="noopener noreferrer".</li><li>Fichier /.well-known/security.txt pour signaler une vulnérabilité.</li></ul>'
   },
   en: {
+    'legal.full': 'Read the full version (French)',
     'nav.profile': 'Profile', 'nav.skills': 'Skills', 'nav.projects': 'Projects', 'nav.timeline': 'Experience',
     'nav.certifs': 'Certifications', 'nav.veille': 'Tech watch', 'nav.synthese': 'E5 summary', 'nav.cv': 'Resume',
     'nav.contact': 'Contact', 'nav.terminal': 'Terminal', 'nav.assistant': 'NOVA', 'nav.achievements': 'Achievements',
@@ -88,6 +90,7 @@ const I18N = {
     'security.body': '<h3>Secure by design</h3><ul><li>100% static site: no database, no server-side form.</li><li>Strict Content Security Policy: only the site\'s own scripts run.</li><li>HTTPS enforced by the host.</li><li>No external JavaScript dependency, fonts hosted locally.</li><li>External links open with rel="noopener noreferrer".</li><li>/.well-known/security.txt to report a vulnerability.</li></ul>'
   },
   es: {
+    'legal.full': 'Leer la versión completa (francés)',
     'nav.profile': 'Perfil', 'nav.skills': 'Competencias', 'nav.projects': 'Proyectos', 'nav.timeline': 'Trayectoria',
     'nav.certifs': 'Certificaciones', 'nav.veille': 'Vigilancia', 'nav.synthese': 'Cuadro E5', 'nav.cv': 'CV',
     'nav.contact': 'Contacto', 'nav.terminal': 'Terminal', 'nav.assistant': 'NOVA', 'nav.achievements': 'Logros',
@@ -127,6 +130,7 @@ const I18N = {
     'security.body': '<h3>Seguro por diseño</h3><ul><li>Sitio 100 % estático, sin base de datos.</li><li>CSP estricta: solo se ejecutan los scripts del sitio.</li><li>HTTPS obligatorio.</li><li>Sin dependencias externas.</li><li>Enlaces externos con rel="noopener noreferrer".</li><li>/.well-known/security.txt para reportar vulnerabilidades.</li></ul>'
   },
   ja: {
+    'legal.full': '全文を読む（フランス語）',
     'nav.profile': 'プロフィール', 'nav.skills': 'スキル', 'nav.projects': '実績', 'nav.timeline': '経歴',
     'nav.certifs': '資格', 'nav.veille': '技術ウォッチ', 'nav.synthese': 'E5 一覧表', 'nav.cv': '履歴書',
     'nav.contact': '連絡先', 'nav.terminal': 'ターミナル', 'nav.assistant': 'NOVA', 'nav.achievements': '実績バッジ',
@@ -166,6 +170,7 @@ const I18N = {
     'security.body': '<h3>セキュア・バイ・デザイン</h3><ul><li>完全な静的サイト（DB なし）。</li><li>厳格な CSP：自サイトのスクリプトのみ実行。</li><li>HTTPS 強制。</li><li>外部依存なし。</li><li>外部リンクは rel="noopener noreferrer"。</li><li>脆弱性報告用 /.well-known/security.txt。</li></ul>'
   },
   ru: {
+    'legal.full': 'Полная версия (на французском)',
     'nav.profile': 'Профиль', 'nav.skills': 'Навыки', 'nav.projects': 'Проекты', 'nav.timeline': 'Путь',
     'nav.certifs': 'Сертификаты', 'nav.veille': 'Мониторинг', 'nav.synthese': 'Таблица E5', 'nav.cv': 'Резюме',
     'nav.contact': 'Контакты', 'nav.terminal': 'Терминал', 'nav.assistant': 'NOVA', 'nav.achievements': 'Достижения',

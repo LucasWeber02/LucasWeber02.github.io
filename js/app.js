@@ -234,7 +234,8 @@ R.settings = () => {
     <div class="set-row"><span>${t('set.theme')}</span>${seg('theme', [['dark', t('set.dark')], ['light', t('set.light')]], S.theme)}</div>
     <div class="set-row"><span>${t('set.chrome')}</span>${seg('chrome', [['mac', 'macOS'], ['win', 'Windows'], ['linux', 'Linux']], S.chrome)}</div>
     <div class="set-row"><span>${t('set.motion')}</span>${seg('calm', [['false', t('set.on')], ['true', t('set.off')]], String(S.calm))}</div>
-    <div class="set-row"><span>${t('hud.desktop')} / ${t('hud.simple')}</span>${seg('view', [['desktop', t('hud.desktop')], ['classic', t('hud.simple')]], S.view)}</div>`;
+    <div class="set-row"><span>${t('hud.desktop')} / ${t('hud.simple')}</span>${seg('view', [['desktop', t('hud.desktop')], ['classic', t('hud.simple')]], S.view)}</div>
+    <div class="set-row"><span>${t('nav.legal')}</span><div class="chips" style="margin:0"><button class="btn small" data-open="legal">${t('nav.legal')}</button><button class="btn small" data-open="privacy">${t('nav.privacy')}</button><button class="btn small" data-open="security">${t('nav.security')}</button></div></div>`;
 };
 
 R.help = () => `<h2 class="w-h">${t('keys.title')}</h2>
@@ -248,8 +249,8 @@ R.help = () => `<h2 class="w-h">${t('keys.title')}</h2>
     <kbd>?</kbd><span>${t('keys.help')}</span>
   </div>`;
 
-R.legal = () => `<h2 class="w-h">${t('nav.legal')}</h2><div class="prose">${t('legal.body')}</div>`;
-R.privacy = () => `<h2 class="w-h">${t('nav.privacy')}</h2><div class="prose">${t('privacy.body')}</div><button class="btn small" data-clear>${t('privacy.clear')}</button>`;
+R.legal = () => `<h2 class="w-h">${t('nav.legal')}</h2><div class="prose">${t('legal.body')}</div><a class="btn small full-link" href="mentions-legales.html" target="_blank" rel="noopener">${ICONS.ext} ${t('legal.full')}</a>`;
+R.privacy = () => `<h2 class="w-h">${t('nav.privacy')}</h2><div class="prose">${t('privacy.body')}</div><div class="chips"><button class="btn small" data-clear>${t('privacy.clear')}</button><a class="btn small" href="confidentialite.html" target="_blank" rel="noopener">${ICONS.ext} ${t('legal.full')}</a></div>`;
 R.security = () => `<h2 class="w-h">${t('nav.security')}</h2><div class="prose">${t('security.body')}</div>`;
 
 /* Registre : clé i18n, icône, taille, couleur dock */
