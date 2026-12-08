@@ -13,7 +13,7 @@ const Store = {
 const S = {
   lang: Store.get('lang', 'fr'), // français par défaut (jury)
   theme: Store.get('theme', 'dark'),
-  chrome: Store.get('chrome', /Win/.test(navigator.platform) ? 'win' : /Linux/.test(navigator.platform) ? 'linux' : 'mac'),
+  chrome: Store.get('chrome', 'mac'), // style macOS par défaut
   calm: Store.get('calm', matchMedia('(prefers-reduced-motion: reduce)').matches),
   view: Store.get('view', 'desktop'),
   ach: new Set(Store.get('ach', [])),
