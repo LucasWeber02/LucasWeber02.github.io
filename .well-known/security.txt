@@ -1,5 +1,6 @@
 # Signaler une vulnérabilité sur ce portfolio
-Contact: https://github.com/LucasWeber02
+Contact: mailto:lucas.weber974@yahoo.com
 Expires: 2027-12-31T23:59:00.000Z
 Preferred-Languages: fr, en
+Policy: https://lucasweber02.github.io/securite.html
 Canonical: https://lucasweber02.github.io/.well-known/security.txt

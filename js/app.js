@@ -251,7 +251,7 @@ R.help = () => `<h2 class="w-h">${t('keys.title')}</h2>
 
 R.legal = () => `<h2 class="w-h">${t('nav.legal')}</h2><div class="prose">${t('legal.body')}</div><a class="btn small full-link" href="mentions-legales.html" target="_blank" rel="noopener">${ICONS.ext} ${t('legal.full')}</a>`;
 R.privacy = () => `<h2 class="w-h">${t('nav.privacy')}</h2><div class="prose">${t('privacy.body')}</div><div class="chips"><button class="btn small" data-clear>${t('privacy.clear')}</button><a class="btn small" href="confidentialite.html" target="_blank" rel="noopener">${ICONS.ext} ${t('legal.full')}</a></div>`;
-R.security = () => `<h2 class="w-h">${t('nav.security')}</h2><div class="prose">${t('security.body')}</div>`;
+R.security = () => `<h2 class="w-h">${t('nav.security')}</h2><div class="prose">${t('security.body')}</div><a class="btn small full-link" href="securite.html" target="_blank" rel="noopener">${ICONS.ext} ${t('legal.full')}</a>`;
 
 /* Registre : clé i18n, icône, taille, couleur dock */
 const SECTIONS = {

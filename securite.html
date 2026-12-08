@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Sécurité — Lucas Weber</title>
+  <meta name="description" content="Comment ce site est protégé, et comment me signaler une vulnérabilité si vous en trouvez une.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=202612080834">
+  <link rel="stylesheet" href="css/legal.css?v=202612080834">
+  <script src="js/legal.js?v=202612080834" defer></script>
+</head>
+<body class="lg">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="lg-top">
+    <a class="lg-brand" href="./"><span class="brand-logo">LW</span><span>Lucas Weber</span></a>
+    <nav class="lg-nav" aria-label="Pages légales"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="securite.html" aria-current="page">Sécurité</a></nav>
+    <div class="lg-actions">
+      <button class="icon-btn" type="button" id="lgTheme" aria-label="Changer de thème"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      <a class="btn small primary" href="./">Portfolio →</a>
+    </div>
+  </header>
+  <div class="lg-progress" aria-hidden="true"><span id="lgBar"></span></div>
+
+  <header class="lg-hero">
+    <p class="lg-kicker">Divulgation responsable</p>
+    <h1>Sécurité</h1>
+    <p class="lg-lead">Comment ce site est protégé, et comment me signaler une vulnérabilité si vous en trouvez une.</p>
+    <p class="lg-meta"><span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Mise à jour le 8 décembre 2026</span><span>Lecture : 1 min</span><button type="button" class="lg-print" id="lgPrint">Imprimer</button></p>
+  </header>
+
+  <section class="lg-ess" aria-label="L'essentiel">
+    <h2>L'essentiel en 30 secondes</h2>
+    <div class="ess-grid"><div class="ess"><span class="ess-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><b>Sécurisé par conception</b><p>Site statique, HTTPS, CSP stricte, zéro dépendance externe.</p></div></div><div class="ess"><span class="ess-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="6" width="8" height="14" rx="4"/><path d="M9 6a3 3 0 0 1 6 0M3 13h5M16 13h5M4 7l4 3M20 7l-4 3M4 19l4-3M20 19l-4-3"/></svg></span><div><b>Vous avez trouvé une faille ?</b><p>Signalez-la par e-mail : elle sera étudiée et corrigée.</p></div></div><div class="ess"><span class="ess-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg></span><div><b>Recherche de bonne foi</b><p>Aucune poursuite contre une recherche menée de bonne foi dans les règles ci-dessous.</p></div></div></div>
+  </section>
+
+  <div class="lg-body">
+    <aside class="lg-toc" aria-label="Sommaire">
+      <details open><summary>Sommaire</summary><ol><li><a href="#mesures">1. Mesures de sécurité</a></li><li><a href="#signaler">2. Signaler une vulnérabilité</a></li><li><a href="#regles">3. Règles du jeu</a></li><li><a href="#perimetre">4. Périmètre</a></li><li><a href="#engagements">5. Mes engagements</a></li><li><a href="#remerciements">6. Remerciements</a></li></ol></details>
+    </aside>
+    <main id="contenu" class="lg-main"><section class="lg-sec" id="mesures"><h2><span class="num">01</span>Mesures de sécurité<a class="anchor" href="#mesures" aria-label="Lien vers cette section">#</a></h2><ul><li><b>Site 100 % statique :</b> ni base de données, ni code exécuté côté serveur, ni formulaire.</li><li><b>Content Security Policy stricte :</b> seuls les scripts, styles et polices du site lui-même peuvent se charger.</li><li><b>HTTPS</b> imposé par l'hébergeur.</li><li><b>Aucune dépendance externe :</b> pas de CDN, pas de bibliothèque tierce, polices auto-hébergées.</li><li><b>Liens externes</b> ouverts avec <code>rel="noopener noreferrer"</code>.</li><li><b>Contenus échappés</b> avant affichage, pour éviter toute injection.</li><li><b>Aucune donnée sensible</b> publiée (coordonnées personnelles, informations d'employeur).</li></ul></section><section class="lg-sec" id="signaler"><h2><span class="num">02</span>Signaler une vulnérabilité<a class="anchor" href="#signaler" aria-label="Lien vers cette section">#</a></h2><p>Envoyez un e-mail à <a href="mailto:lucas.weber974@yahoo.com?subject=%5BS%C3%A9curit%C3%A9%5D%20Vuln%C3%A9rabilit%C3%A9%20portfolio">lucas.weber974@yahoo.com</a> avec l'objet « [Sécurité] ». Le fichier <a href=".well-known/security.txt">security.txt</a> reprend ces informations.</p><p>Merci d'indiquer :</p><ol><li>la page ou le fichier concerné ;</li><li>une description de la faille et de son impact ;</li><li>les étapes pour la reproduire ;</li><li>si possible, une piste de correction.</li></ol></section><section class="lg-sec" id="regles"><h2><span class="num">03</span>Règles du jeu<a class="anchor" href="#regles" aria-label="Lien vers cette section">#</a></h2><p>Pour que votre recherche reste de bonne foi :</p><ul><li>ne tentez pas de déni de service ni de test de charge ;</li><li>n'utilisez ni ingénierie sociale ni hameçonnage ;</li><li>ne divulguez pas la faille publiquement avant sa correction ;</li><li>restez sur le périmètre ci-dessous.</li></ul></section><section class="lg-sec" id="perimetre"><h2><span class="num">04</span>Périmètre<a class="anchor" href="#perimetre" aria-label="Lien vers cette section">#</a></h2><table class="lg-table"><thead><tr><th>Inclus</th><th>Exclu</th></tr></thead><tbody><tr><td>lucasweber02.github.io et son code source public</td><td>L'infrastructure de GitHub (à signaler à GitHub)</td></tr><tr><td>Configuration de sécurité du site (CSP, liens…)</td><td>Les sites tiers vers lesquels le portfolio renvoie</td></tr></tbody></table></section><section class="lg-sec" id="engagements"><h2><span class="num">05</span>Mes engagements<a class="anchor" href="#engagements" aria-label="Lien vers cette section">#</a></h2><ul><li>Accuser réception de votre signalement sous 7 jours.</li><li>Vous tenir informé de la correction.</li><li>Vous remercier publiquement ci-dessous, si vous le souhaitez.</li></ul></section><section class="lg-sec" id="remerciements"><h2><span class="num">06</span>Remerciements<a class="anchor" href="#remerciements" aria-label="Lien vers cette section">#</a></h2><p class="lg-empty">Aucune vulnérabilité signalée pour le moment. Votre nom pourrait être le premier ici.</p></section>
+      <div class="lg-help"><span class="ess-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><b>Une question ?</b><p>Écrivez à <a href="mailto:lucas.weber974@yahoo.com">lucas.weber974@yahoo.com</a>. Réponse sous quelques jours.</p></div></div>
+    </main>
+  </div>
+
+  <button class="lg-totop" id="lgTop" type="button" aria-label="Revenir en haut">↑</button>
+
+  <footer class="lg-foot">
+    <div class="lg-foot-grid">
+      <div><a class="lg-brand" href="./"><span class="brand-logo">LW</span><span>Lucas Weber</span></a><p>Étudiant BTS SIO SISR · Futur ingénieur en cybersécurité — hacking éthique &amp; IA.</p></div>
+      <div><b>Portfolio</b><a href="./#profile">Profil</a><a href="./#projects">Réalisations</a><a href="./#synthese">Tableau E5</a><a href="./#veille">Veille</a><a href="./#cv">CV</a></div>
+      <div><b>Légal</b><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="securite.html">Sécurité</a><a href=".well-known/security.txt">security.txt</a></div>
+      <div><b>Contact</b><a href="mailto:lucas.weber974@yahoo.com">E-mail</a><a href="https://github.com/LucasWeber02" rel="noopener noreferrer">GitHub</a></div>
+    </div>
+    <p class="lg-copy">© 2026 Lucas Weber · Fait à La Réunion 🌋 · Aucun cookie, aucun traceur.</p>
+  </footer>
+</body>
+</html>
