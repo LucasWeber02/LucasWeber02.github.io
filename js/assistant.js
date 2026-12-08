@@ -34,7 +34,7 @@ window.Nova = (() => {
     ['cv', ['cv', 'resume', 'curriculum', '履歴', 'резюме']],
     ['contact', ['contact', 'mail', 'joindre', 'reach', 'linkedin', 'contacto', '連絡', 'контакт', 'связ']],
     ['veille', ['veille', 'watch', 'vigilancia', 'ウォッチ', 'мониторинг', 'actualit', 'news']],
-    ['certs', ['certif', '資格', 'сертиф', 'anssi', 'cisco']],
+    ['certs', ['certif', '資格', 'сертиф', 'anssi', 'cisco', 'cnil', 'rgpd', 'gdpr', 'diplome', 'badge']],
     ['exp', ['alternance', 'experience', 'parcours', 'stage', 'entreprise', 'trayectoria', '経歴', 'опыт', 'путь', 'work', 'job']],
     ['skills', ['competence', 'skill', 'compet', 'habilidad', 'スキル', 'навык', 'savoir', 'cyber', 'reseau', 'network', ' ia ', ' ai ', 'intelligence artificielle', 'hacking']],
     ['projects', ['projet', 'project', 'realisation', 'proyecto', 'プロジェクト', '実績', 'проект']],
@@ -60,7 +60,7 @@ window.Nova = (() => {
       case 'contact': return `${N().contact}<br>${[PROFILE.email, PROFILE.email2].filter(Boolean).map(esc).join('<br>')}<br>GitHub : @${esc(PROFILE.handle)}<div class="acts">${btn('contact')}</div>`;
       case 'cv': return `${N().cv}<div class="acts">${btn('cv')}</div>`;
       case 'exp': return `${N().exp}<br>${TIMELINE.map(e => `• ${esc(tx(e.title).replace(/TODO\s*:?/g, '…'))}`).join('<br>')}<div class="acts">${btn('timeline')}</div>`;
-      case 'certs': return `${N().certs}<div class="acts">${btn('certifs')}</div>`;
+      case 'certs': return `${N().certs}<br>${CERTIFS.map(c => `• ${esc(c.name)} — ${esc(c.issuer)}${c.date ? ' (' + esc(c.date) + ')' : ''}`).join('<br>')}<div class="acts">${btn('certifs')}</div>`;
       case 'syn': return `${N().syn}<div class="acts">${btn('synthese')}</div>`;
       case 'who': return `${N().who}<div class="acts">${btn('profile')}</div>`;
       default: return esc(t('nova.fallback'));

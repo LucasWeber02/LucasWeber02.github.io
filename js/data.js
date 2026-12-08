@@ -407,11 +407,14 @@ const TIMELINE = [
     text: L('Contrat étudiant en parallèle des études : cuisine, hygiène, gestion des stocks, travail en équipe sous pression.', 'Student job alongside studies: kitchen, hygiene, stock management, teamwork under pressure.', 'Trabajo estudiantil: cocina, higiene, stock, trabajo en equipo bajo presión.', '学業と両立：調理、衛生、在庫管理、プレッシャー下のチームワーク。', 'Работа во время учёбы: кухня, гигиена, учёт запасов, командная работа.') }
 ];
 
-/* Certifications — status : 'done' | 'progress' | 'planned' (TODO) */
+/* Certifications — status : 'done' | 'progress' | 'planned' */
 const CERTIFS = [
-  { name: 'TODO — ex : SecNumacadémie (ANSSI)', issuer: 'ANSSI', status: 'planned', url: '' },
-  { name: 'TODO — ex : Cisco NetAcad', issuer: 'Cisco', status: 'planned', url: '' },
-  { name: 'TODO — ex : PIX', issuer: 'PIX', status: 'planned', url: '' }
+  { name: 'Introduction to Cybersecurity', issuer: 'Cisco Networking Academy', status: 'done', date: '15/12/2025',
+    img: 'assets/certifs/cisco-introduction-to-cybersecurity.png', pdf: 'assets/certifs/Cisco-Introduction-to-Cybersecurity-Lucas-Weber.pdf',
+    desc: L('Menaces, attaques et vulnérabilités courantes, protection personnelle et protection des organisations, métiers de la cybersécurité.', 'Common threats, attacks and vulnerabilities, personal and organisational protection, cybersecurity careers.', 'Amenazas, ataques y vulnerabilidades comunes, protección personal y de organizaciones.', '一般的な脅威・攻撃・脆弱性、個人と組織の防御、セキュリティの職種。', 'Типичные угрозы, атаки и уязвимости, защита людей и организаций.') },
+  { name: 'Atelier RGPD — Module 1 : le RGPD et ses notions clés', issuer: 'CNIL', status: 'done', date: '22/04/2026', score: '100 %',
+    pdf: 'assets/certifs/CNIL-Atelier-RGPD-Module-1-Lucas-Weber.pdf',
+    desc: L('Notions clés du RGPD : données personnelles, traitements, responsabilités, droits des personnes. Évaluation réussie à 100 %.', 'Key GDPR concepts: personal data, processing, accountability, data subject rights. Assessment passed with 100%.', 'Conceptos clave del RGPD. Evaluación superada al 100 %.', 'GDPR の基本概念。評価 100 % で合格。', 'Ключевые понятия GDPR. Тест сдан на 100 %.') }
 ];
 
 /* Veille informationnelle (obligatoire à l'E5) */

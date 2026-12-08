@@ -260,6 +260,10 @@ a { color: var(--lav); }
 .tl-when { font-family: var(--mono); font-size: 12px; color: var(--faint); }
 
 .cert-status { font-size: 11px; font-family: var(--mono); }
+.cert-top { display: flex; gap: 16px; align-items: center; }
+.cert-badge { width: 88px; height: 88px; flex: none; border-radius: 14px; filter: drop-shadow(0 8px 18px rgba(0,0,0,.35)); transition: transform .4s var(--ease); }
+.cert:hover .cert-badge { transform: rotate(-4deg) scale(1.05); }
+.cert-seal { width: 88px; height: 88px; flex: none; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 18px; letter-spacing: .06em; color: var(--ink); background: radial-gradient(circle at 35% 30%, #fff8, transparent 45%), linear-gradient(135deg, var(--sky), var(--lav)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--sky) 30%, transparent), 0 8px 18px rgba(0,0,0,.3); }
 .table-wrap { overflow-x: auto; border-radius: var(--r-s); border: 1px solid var(--line); }
 table.syn { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 560px; }
 .syn th, .syn td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: center; }
@@ -370,6 +374,7 @@ body.calm *, body.calm *::before, body.calm *::after { animation-duration: .001m
   .win, .win.max { left: 6px !important; top: 6px !important; width: calc(100% - 12px) !important; height: calc(100% - 12px) !important; max-width: none; }
   .win-bar { cursor: default; }
   .cv-cols { grid-template-columns: 1fr; }
+  .cert-badge, .cert-seal { width: 64px; height: 64px; font-size: 14px; }
   .legal-links { display: none; }
   .hud-legal { display: flex; padding-bottom: 12px; }
   .dock-item { width: 42px; height: 42px; } .dock-item .key, .dock-item.minimized::after { opacity: .45; width: 10px; border-radius: 3px; }

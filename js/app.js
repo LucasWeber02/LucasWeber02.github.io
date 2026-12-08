@@ -145,12 +145,16 @@ R.timeline = () => `
   </div>`;
 
 R.certifs = () => `
-  <h2 class="w-h">${t('nav.certifs')}</h2><p class="w-sub">${t('cert.done')} · ${t('cert.progress')} · ${t('cert.planned')}</p>
-  <div class="grid g3">${CERTIFS.map(c => `
-    <div class="card hover ${c.status === 'done' ? 'c-mint' : c.status === 'progress' ? 'c-lemon' : 'c-lav'}">
-      <span class="tag">${t('cert.' + c.status)}</span>
-      <h3 style="margin-top:10px">${txt(c.name)}</h3><p>${esc(c.issuer)}</p>
-      ${c.url ? `<p style="margin-top:8px">${ext(c.url, '↗')}</p>` : ''}
+  <h2 class="w-h">${t('nav.certifs')}</h2><p class="w-sub">${CERTIFS.filter(c => c.status === 'done').length} ${t('cert.count')}</p>
+  <div class="grid g2">${CERTIFS.map(c => `
+    <div class="card hover cert ${c.status === 'done' ? 'c-mint' : c.status === 'progress' ? 'c-lemon' : 'c-lav'}">
+      <div class="cert-top">
+        ${c.img ? `<img class="cert-badge" src="${esc(c.img)}" alt="Badge ${esc(c.name)}" width="88" height="88">` : `<span class="cert-seal">${esc(c.issuer.slice(0, 4))}</span>`}
+        <div><span class="tag">${t('cert.' + c.status)}</span>${c.score ? ` <span class="chip">${esc(c.score)}</span>` : ''}
+        <h3 style="margin-top:8px">${txt(c.name)}</h3><p>${esc(c.issuer)}${c.date ? ' · ' + esc(c.date) : ''}</p></div>
+      </div>
+      ${c.desc ? `<p style="margin-top:12px">${txt(c.desc)}</p>` : ''}
+      ${c.pdf ? `<a class="btn small" style="margin-top:14px" href="${esc(c.pdf)}" target="_blank" rel="noopener">${ICONS.download} ${t('cert.view')}</a>` : ''}
     </div>`).join('')}
   </div>`;
 
@@ -201,7 +205,7 @@ R.cv = () => `
       <h3 class="w-h2">${t('cv.skills')}</h3>
       ${SKILL_SPACES.map(sp => `<p style="margin:0 0 10px"><b>${txt(sp.title)}</b><br><span class="w-sub">${sp.skills.slice(0, 4).map(s => esc(s[0])).join(' · ')}</span></p>`).join('')}
       <h3 class="w-h2">${t('nav.certifs')}</h3>
-      <ul class="list">${CERTIFS.map(c => `<li>${txt(c.name)}</li>`).join('')}</ul>
+      <ul class="list">${CERTIFS.map(c => `<li>${txt(c.name)} <span class="w-sub">— ${esc(c.issuer)}${c.date ? ', ' + esc(c.date.slice(-4)) : ''}</span></li>`).join('')}</ul>
       <h3 class="w-h2">${t('cv.langs')}</h3>
       ${SPOKEN.map(l => `<p style="margin:0 0 6px"><b>${txt(l.name)}</b> — <span class="w-sub">${txt(l.level)}</span></p>`).join('')}
       <p style="margin:10px 0 0"><span class="chip">${txt(DRIVING)}</span></p>

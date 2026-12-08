@@ -53,6 +53,7 @@ window.Terminal = (() => {
     clear: { d: "effacer l'écran / clear", run: () => { out.length = 0; return null; } },
     exit: { d: 'fermer le terminal', run: () => { setTimeout(() => WM.close(WM.get('terminal')), 200); return ['logout']; } },
     sudo: { d: '', hidden: true, egg: true, run: () => { unlock('sudo'); return [`<span class="e">[sudo] ${esc(L().sudo)}</span>`]; } },
+    certs: { d: 'mes certifications', run: () => CERTIFS.map(c => `<span class="p">[✓]</span> ${esc(c.name)} <span class="m">— ${esc(c.issuer)}${c.date ? ', ' + esc(c.date) : ''}${c.score ? ' · ' + esc(c.score) : ''}</span>`) },
     uptime: { d: 'temps passé sur le portfolio', run: () => { const m = Math.floor((Date.now() - started) / 60000), sec = Math.floor((Date.now() - started) / 1000) % 60; return [`up ${m} min ${sec} s — merci pour le temps passé ici 🙏`]; } },
     cv: { d: 'ouvrir le CV', run: () => { setTimeout(() => WM.open('cv'), 150); return ['<span class="m">ouverture du CV…</span>']; } },
     nova: { d: "parler à l'assistante NOVA", run: () => { setTimeout(() => WM.open('assistant'), 150); return ['<span class="m">NOVA se réveille…</span>']; } },

@@ -10,6 +10,8 @@ const LANGS = [
 
 const I18N = {
   fr: {
+    'cert.count': 'certifications obtenues',
+    'cert.view': 'Voir le certificat',
     'legal.full': 'Lire la version complète',
     'nav.profile': 'Profil', 'nav.skills': 'Compétences', 'nav.projects': 'Réalisations', 'nav.timeline': 'Parcours',
     'nav.certifs': 'Certifications', 'nav.veille': 'Veille', 'nav.synthese': 'Tableau E5', 'nav.cv': 'CV',
@@ -50,6 +52,8 @@ const I18N = {
     'security.body': '<h3>Sécurité by design</h3><ul><li>Site 100 % statique : pas de base de données ni de formulaire serveur.</li><li>Politique de sécurité du contenu (CSP) stricte : seuls les scripts du site s\'exécutent.</li><li>HTTPS imposé par l\'hébergeur.</li><li>Aucune dépendance JavaScript externe, polices hébergées localement.</li><li>Liens externes ouverts avec rel="noopener noreferrer".</li><li>Fichier /.well-known/security.txt pour signaler une vulnérabilité.</li></ul>'
   },
   en: {
+    'cert.count': 'certifications earned',
+    'cert.view': 'View certificate',
     'legal.full': 'Read the full version (French)',
     'nav.profile': 'Profile', 'nav.skills': 'Skills', 'nav.projects': 'Projects', 'nav.timeline': 'Experience',
     'nav.certifs': 'Certifications', 'nav.veille': 'Tech watch', 'nav.synthese': 'E5 summary', 'nav.cv': 'Resume',
@@ -90,6 +94,8 @@ const I18N = {
     'security.body': '<h3>Secure by design</h3><ul><li>100% static site: no database, no server-side form.</li><li>Strict Content Security Policy: only the site\'s own scripts run.</li><li>HTTPS enforced by the host.</li><li>No external JavaScript dependency, fonts hosted locally.</li><li>External links open with rel="noopener noreferrer".</li><li>/.well-known/security.txt to report a vulnerability.</li></ul>'
   },
   es: {
+    'cert.count': 'certificaciones obtenidas',
+    'cert.view': 'Ver el certificado',
     'legal.full': 'Leer la versión completa (francés)',
     'nav.profile': 'Perfil', 'nav.skills': 'Competencias', 'nav.projects': 'Proyectos', 'nav.timeline': 'Trayectoria',
     'nav.certifs': 'Certificaciones', 'nav.veille': 'Vigilancia', 'nav.synthese': 'Cuadro E5', 'nav.cv': 'CV',
@@ -130,6 +136,8 @@ const I18N = {
     'security.body': '<h3>Seguro por diseño</h3><ul><li>Sitio 100 % estático, sin base de datos.</li><li>CSP estricta: solo se ejecutan los scripts del sitio.</li><li>HTTPS obligatorio.</li><li>Sin dependencias externas.</li><li>Enlaces externos con rel="noopener noreferrer".</li><li>/.well-known/security.txt para reportar vulnerabilidades.</li></ul>'
   },
   ja: {
+    'cert.count': '件の資格を取得',
+    'cert.view': '証明書を見る',
     'legal.full': '全文を読む（フランス語）',
     'nav.profile': 'プロフィール', 'nav.skills': 'スキル', 'nav.projects': '実績', 'nav.timeline': '経歴',
     'nav.certifs': '資格', 'nav.veille': '技術ウォッチ', 'nav.synthese': 'E5 一覧表', 'nav.cv': '履歴書',
@@ -170,6 +178,8 @@ const I18N = {
     'security.body': '<h3>セキュア・バイ・デザイン</h3><ul><li>完全な静的サイト（DB なし）。</li><li>厳格な CSP：自サイトのスクリプトのみ実行。</li><li>HTTPS 強制。</li><li>外部依存なし。</li><li>外部リンクは rel="noopener noreferrer"。</li><li>脆弱性報告用 /.well-known/security.txt。</li></ul>'
   },
   ru: {
+    'cert.count': 'сертификата получено',
+    'cert.view': 'Открыть сертификат',
     'legal.full': 'Полная версия (на французском)',
     'nav.profile': 'Профиль', 'nav.skills': 'Навыки', 'nav.projects': 'Проекты', 'nav.timeline': 'Путь',
     'nav.certifs': 'Сертификаты', 'nav.veille': 'Мониторинг', 'nav.synthese': 'Таблица E5', 'nav.cv': 'Резюме',
