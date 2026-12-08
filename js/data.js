@@ -365,9 +365,10 @@ const PROJECTS = [
     tasks: [
       L('Conception UX et maquette', 'UX design and mock-up', 'Diseño UX y maqueta', 'UX 設計とモックアップ', 'UX и макет'),
       L('Développement HTML / CSS / JavaScript', 'HTML / CSS / JavaScript development', 'Desarrollo HTML / CSS / JS', 'HTML / CSS / JS 開発', 'Разработка HTML / CSS / JS'),
-      L('Publication et versionnage via GitHub', 'Publishing and versioning on GitHub', 'Publicación y versionado en GitHub', 'GitHub で公開・バージョン管理', 'Публикация и версии на GitHub')
+      L('Publication et versionnage via GitHub', 'Publishing and versioning on GitHub', 'Publicación y versionado en GitHub', 'GitHub で公開・バージョン管理', 'Публикация и версии на GitHub'),
+      L("Développement assisté par Claude, l'IA d'Anthropic : conception, code et relecture, avec validation de chaque choix", "Built with Claude, Anthropic's AI: design, code and review, with every choice validated by me", 'Desarrollo asistido por Claude, la IA de Anthropic, validando cada decisión', 'Anthropic の AI「Claude」の支援で開発（設計・コード・レビュー、判断は自分で検証）', 'Разработка с помощью Claude, ИИ от Anthropic: дизайн, код и проверка, каждое решение проверено мной')
     ],
-    tech: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages', 'CSP'],
+    tech: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages', 'CSP', 'Claude (IA)'],
     skills: ['C3', 'C4', 'C6'],
     docs: []
   }

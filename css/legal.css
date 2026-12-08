@@ -94,3 +94,6 @@ body.lg { overflow: auto; height: auto; min-height: 100%; }
   .lg-body { display: block; padding: 0 20px; } .ess { box-shadow: none; }
   .lg-sec p, .lg-sec li, .lg-sec dd, .lg-lead { color: #222; }
 }
+
+.lg-ref { font-size: 14px !important; color: var(--faint) !important; border-left: 2px solid var(--line); padding-left: 12px; }
+.lg-refs li { font-size: 15px; }
